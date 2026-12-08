@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Ephesians</title>
+<meta name="description" content="Ephesians (World English Bible) with photographs and reflection questions.">
+<meta name="theme-color" content="#F7F8F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111517" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ephesians">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: a book you read online. One reading column (~66ch) beside a sticky chapter guide; photos run the full column; reflection panels sit in the flow where the book put them. */
+  --paper: #F7F8F6;
+  --surface: #FFFFFF;
+  --ink: #15191C;
+  --muted: #5A646A;
+  --line: #D9DFDD;
+  --teal: #0F6B70;
+  --teal-soft: #E3EFEE;
+  --panel: #EDF1EF;
+  --mark: #FBE38E;
+  --mark-ink: #15191C;
+  --hl-green: #D4F3C8;
+  --hl-blue: #CDE5FA;
+  --band: rgba(9, 15, 17, 0.58);
+  --display: "Libre Franklin", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.1875rem;
+  --step-2: 1.5rem;
+  --step-3: 2rem;
+  --step-4: clamp(2.5rem, 6vw, 3.75rem);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #111517;
+    --surface: #171C1E;
+    --ink: #E5E9E7;
+    --muted: #9CA7AB;
+    --line: #2B3336;
+    --teal: #63BFC2;
+    --teal-soft: #17292B;
+    --panel: #1A2123;
+    --mark: #6B5A1F;
+    --mark-ink: #FFF6D6;
+    --hl-green: rgba(118, 196, 104, 0.34);
+    --hl-blue: rgba(104, 160, 232, 0.38);
+    --band: rgba(5, 8, 9, 0.62);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #111517;
+  --surface: #171C1E;
+  --ink: #E5E9E7;
+  --muted: #9CA7AB;
+  --line: #2B3336;
+  --teal: #63BFC2;
+  --teal-soft: #17292B;
+  --panel: #1A2123;
+  --mark: #6B5A1F;
+  --mark-ink: #FFF6D6;
+  --hl-green: rgba(118, 196, 104, 0.34);
+  --hl-blue: rgba(104, 160, 232, 0.38);
+  --band: rgba(5, 8, 9, 0.62);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: var(--step-1);
+  line-height: 1.65;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--teal); text-underline-offset: 0.18em; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+h1, h2, h3, h4 { font-family: var(--display); text-wrap: balance; line-height: 1.2; margin: 0; }
+
+/* ---------- top bar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--display);
+}
+.topbar-inner {
+  max-width: 1180px; margin: 0 auto; padding: 10px 20px;
+  display: flex; align-items: center; gap: 14px;
+}
+.brand {
+  font-weight: 700; font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--ink); text-decoration: none; white-space: nowrap; margin-right: auto;
+}
+.brand span { color: var(--teal); }
+.navbtn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: none; border: 1px solid transparent; border-radius: 6px;
+  padding: 6px 10px; font-size: var(--step--1); font-weight: 500; color: var(--ink);
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+}
+.navbtn:hover { background: var(--teal-soft); }
+.navbtn[aria-current="page"] { border-color: var(--line); background: var(--surface); }
+.count {
+  font-variant-numeric: tabular-nums; font-size: 0.75rem; font-weight: 600;
+  background: var(--teal); color: var(--paper); border-radius: 999px; padding: 1px 7px; min-width: 1.6em; text-align: center;
+}
+.chapmenu { position: relative; }
+.chapmenu > summary { list-style: none; }
+.chapmenu > summary::-webkit-details-marker { display: none; }
+.chapmenu-panel {
+  position: absolute; right: 0; top: calc(100% + 8px);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.14);
+  padding: 14px; width: 300px;
+}
+.chapmenu-panel p { margin: 0 0 8px; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.chapgrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.chapgrid a {
+  display: grid; place-items: center; aspect-ratio: 1; border-radius: 6px;
+  text-decoration: none; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums;
+  border: 1px solid var(--line); font-size: 0.95rem;
+}
+.chapgrid a:hover { border-color: var(--teal); color: var(--teal); }
+.chapgrid a.done { background: var(--teal-soft); }
+.chapgrid a[aria-current="page"] { background: var(--teal); color: var(--paper); border-color: var(--teal); }
+
+.searchbar { border-top: 1px solid var(--line); }
+.searchbar[hidden] { display: none; }
+.searchbar-inner { max-width: 1180px; margin: 0 auto; padding: 12px 20px 16px; }
+.searchbar input {
+  width: 100%; padding: 10px 14px; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--surface); font-family: var(--display); font-size: 1rem;
+}
+.results { list-style: none; margin: 10px 0 0; padding: 0; max-height: 55vh; overflow-y: auto; }
+.results li + li { border-top: 1px solid var(--line); }
+.results button {
+  display: block; width: 100%; text-align: left; background: none; border: 0; padding: 10px 4px; cursor: pointer;
+  font-family: var(--body); font-size: 1rem; line-height: 1.45;
+}
+.results button:hover { background: var(--teal-soft); }
+.results .ref { font-family: var(--display); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); display: block; }
+.results b { background: var(--mark); color: var(--mark-ink); font-weight: inherit; }
+.results-note { font-family: var(--display); font-size: var(--step--1); color: var(--muted); margin: 10px 0 0; }
+
+/* ---------- shared layout ---------- */
+main { min-height: 70vh; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.eyebrow { font-family: var(--display); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--teal); margin: 0 0 10px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--display); font-weight: 600; font-size: 0.95rem;
+  padding: 11px 18px; border-radius: 6px; text-decoration: none; cursor: pointer;
+  border: 1px solid var(--teal); background: var(--teal); color: var(--paper);
+}
+.btn.ghost { background: transparent; color: var(--teal); }
+.btn:hover { filter: brightness(1.08); }
+
+/* ---------- home ---------- */
+.cover {
+  display: grid; grid-template-columns: minmax(200px, 330px) 1fr; gap: clamp(28px, 5vw, 64px);
+  align-items: center; padding: clamp(32px, 6vw, 72px) 0 clamp(32px, 5vw, 56px);
+}
+.cover-img { border-radius: 4px; box-shadow: 0 18px 40px rgba(0,0,0,0.18); }
+.cover h1 { font-size: var(--step-4); letter-spacing: -0.02em; font-weight: 700; }
+.cover .lede { font-size: var(--step-1); color: var(--muted); max-width: 34em; margin: 14px 0 22px; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 26px; padding: 0; list-style: none; font-family: var(--display); font-size: var(--step--1); color: var(--muted); }
+.stats strong { color: var(--ink); font-variant-numeric: tabular-nums; font-size: 1.05rem; margin-right: 4px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.progress-line { font-family: var(--display); font-size: var(--step--1); color: var(--muted); margin: 16px 0 0; }
+
+.welcome {
+  display: grid; grid-template-columns: 1fr minmax(240px, 380px); gap: clamp(28px, 5vw, 64px);
+  padding: clamp(32px, 5vw, 56px) 0; border-top: 1px solid var(--line);
+}
+.welcome h2 { font-size: var(--step-3); margin-bottom: 14px; }
+.welcome p { margin: 0 0 1em; max-width: 36em; }
+.strips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-self: start; }
+.strips img { width: 100%; aspect-ratio: 143 / 374; object-fit: cover; border-radius: 3px; }
+
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.section-head h2 { font-size: var(--step-3); }
+.section-head p { margin: 0; font-family: var(--display); font-size: var(--step--1); color: var(--muted); }
+.chapters { padding: clamp(32px, 5vw, 56px) 0; border-top: 1px solid var(--line); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+.card {
+  display: flex; flex-direction: column; text-decoration: none; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+  transition: border-color .15s, transform .15s;
+}
+.card:hover { border-color: var(--teal); transform: translateY(-2px); }
+.card-img { position: relative; aspect-ratio: 16 / 10; background: #222; overflow: hidden; }
+.card-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.card-num {
+  position: absolute; left: 0; bottom: 0; padding: 6px 12px 4px; background: var(--band); color: #fff;
+  font-family: var(--display); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.3em;
+  display: flex; align-items: baseline; gap: 8px;
+}
+.card-num b { font-family: var(--body); font-weight: 400; font-size: 1.9rem; letter-spacing: 0; line-height: 1; }
+.card-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card-body ul { list-style: none; margin: 0; padding: 0; font-family: var(--display); font-size: 0.85rem; line-height: 1.4; color: var(--muted); }
+.card-body li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-body li:first-child { color: var(--ink); font-weight: 600; white-space: normal; }
+.card-meta { margin-top: auto; display: flex; gap: 8px; align-items: center; font-family: var(--display); font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pill { border-radius: 999px; padding: 2px 8px; border: 1px solid var(--line); }
+.pill.on { border-color: var(--teal); color: var(--teal); background: var(--teal-soft); }
+
+.feature { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 0 0 clamp(32px, 5vw, 56px); }
+.feature a.tile {
+  display: block; padding: 22px 24px; border-radius: 8px; text-decoration: none; color: var(--ink);
+  border: 1px solid var(--line); background: var(--panel);
+}
+.feature a.tile:hover { border-color: var(--teal); }
+.feature h3 { font-size: var(--step-2); margin-bottom: 6px; }
+.feature p { margin: 0; color: var(--muted); font-size: 1rem; }
+
+.about { padding: clamp(32px, 5vw, 56px) 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr minmax(220px, 300px); gap: clamp(28px, 5vw, 64px); }
+.about h2 { font-size: var(--step-2); margin-bottom: 4px; }
+.about h3 { font-size: 1rem; font-weight: 600; color: var(--muted); margin-bottom: 16px; }
+.about p { margin: 0 0 0.8em; font-size: 1.05rem; max-width: 40em; }
+.about-imgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-self: start; }
+.about-imgs img { width: 100%; aspect-ratio: 143 / 486; object-fit: cover; border-radius: 3px; }
+
+/* ---------- chapter ---------- */
+.hero { position: relative; margin: 24px 0 0; border-radius: 6px; overflow: hidden; background: #1d2326; }
+.hero img { width: 100%; max-height: min(64vh, 600px); object-fit: cover; }
+.band {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  background: var(--band); color: #fff;
+  padding: 14px clamp(18px, 3vw, 32px) 12px;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 18px;
+}
+.band-title { display: flex; flex-direction: column; }
+.band .lk { font-family: var(--display); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.42em; }
+.band .num { font-family: var(--body); font-size: clamp(4rem, 11vw, 7rem); line-height: 0.82; font-weight: 400; }
+.band .meta { font-family: var(--display); font-size: 0.8rem; text-align: right; opacity: 0.92; line-height: 1.5; }
+
+.chapter-grid {
+  display: grid; grid-template-columns: 230px minmax(0, 700px); gap: clamp(28px, 5vw, 72px);
+  justify-content: center; padding: 36px 0 24px;
+}
+.guide { position: sticky; top: 76px; align-self: start; font-family: var(--display); font-size: 0.9rem; max-height: calc(100vh - 96px); overflow-y: auto; }
+.guide h2 { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.guide ol { list-style: none; margin: 0 0 22px; padding: 0; border-left: 2px solid var(--line); }
+.guide li button {
+  display: block; width: 100%; text-align: left; background: none; border: 0; cursor: pointer;
+  padding: 5px 0 5px 12px; margin-left: -2px; border-left: 2px solid transparent; line-height: 1.35; color: var(--muted);
+}
+.guide li button:hover { color: var(--ink); }
+.guide li button.active { color: var(--ink); border-left-color: var(--teal); font-weight: 600; }
+.toggle { display: flex; align-items: center; gap: 10px; cursor: pointer; margin: 0 0 12px; color: var(--ink); }
+.toggle input { width: 18px; height: 18px; accent-color: var(--teal); }
+.guide .tally { color: var(--muted); font-variant-numeric: tabular-nums; margin: 0 0 12px; }
+.guide-mobile { display: none; }
+
+.reader h2 {
+  font-size: 1.3rem; font-weight: 700; margin: 2.2em 0 0.7em; scroll-margin-top: 90px;
+}
+.reader > :first-child { margin-top: 0; }
+.reader p { margin: 0 0 1em; max-width: 66ch; }
+.reader p, .reader .poem { scroll-margin-top: 90px; }
+sup.v {
+  font-family: var(--display); font-weight: 700; font-size: 0.6em; color: var(--teal);
+  line-height: 0; vertical-align: 0.6em; margin-right: 0.12em; font-variant-numeric: tabular-nums;
+}
+.poem { margin: 0 0 1.1em; padding-left: 1.6em; border-left: 2px solid var(--teal-soft); }
+.poem .l { display: block; padding-left: 1.2em; text-indent: -1.2em; }
+.photo { margin: 1.6em 0; }
+.photo img { width: 100%; border-radius: 4px; }
+.photo.portrait img { max-height: 760px; width: auto; max-width: 100%; margin: 0 auto; }
+
+.q {
+  background: var(--panel); border-left: 3px solid var(--teal); border-radius: 0 6px 6px 0;
+  padding: 18px 20px 16px; margin: 1.4em 0; font-family: var(--display); scroll-margin-top: 90px;
+}
+.q + .q { margin-top: -0.6em; }
+.q-num { font-family: var(--display); font-size: 0.78rem; font-weight: 700; color: var(--teal); letter-spacing: 0.06em; margin: 0 0 6px; font-variant-numeric: tabular-nums; }
+.q-text { font-size: 1rem; line-height: 1.5; margin: 0 0 12px; }
+.q-text b { color: var(--teal); font-family: var(--display); font-weight: 700; }
+.q textarea {
+  display: block; width: 100%; min-height: 96px; resize: vertical;
+  padding: 12px 14px; border-radius: 4px; border: 1px solid var(--line); background: var(--surface);
+  font-family: var(--body); font-size: 1.05rem; line-height: 1.55;
+}
+.q textarea:focus { border-color: var(--teal); outline: none; box-shadow: 0 0 0 3px var(--teal-soft); }
+.q-status { min-height: 1.2em; margin: 6px 0 0; font-size: 0.75rem; color: var(--muted); }
+
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 28px 0 56px; border-top: 1px solid var(--line); margin-top: 24px; }
+.pager a {
+  display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; color: var(--ink);
+  font-family: var(--display); background: var(--surface);
+}
+.pager a:hover { border-color: var(--teal); }
+.pager small { display: block; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.pager strong { font-size: 1.05rem; }
+.pager .next { text-align: right; grid-column: 2; }
+
+/* ---------- responses / discussion pages ---------- */
+.page { max-width: 820px; margin: 0 auto; padding: clamp(32px, 6vw, 64px) 20px 64px; }
+.page h1 { font-size: var(--step-3); margin-bottom: 10px; }
+.page .lede { color: var(--muted); margin: 0 0 24px; font-size: 1.05rem; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 28px; }
+.toolbar .note { font-family: var(--display); font-size: var(--step--1); color: var(--muted); }
+.group { margin: 0 0 34px; }
+.group h2 { font-size: 1.15rem; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.group h2 a { font-size: 0.85rem; font-weight: 500; }
+.answer { margin: 0 0 20px; }
+.answer .q-num { margin-bottom: 2px; }
+.answer .q-text { margin-bottom: 8px; color: var(--muted); font-family: var(--display); font-size: 0.95rem; }
+.answer .text { white-space: pre-wrap; margin: 0; padding-left: 14px; border-left: 3px solid var(--teal); }
+.answer button.link { background: none; border: 0; padding: 0; color: var(--teal); cursor: pointer; font-family: var(--display); font-size: 0.85rem; text-decoration: underline; text-underline-offset: 0.18em; margin-top: 6px; }
+.empty { font-family: var(--display); color: var(--muted); padding: 22px; border: 1px dashed var(--line); border-radius: 8px; }
+.copybox { margin: 0 0 24px; }
+.copybox[hidden] { display: none; }
+.copybox textarea { width: 100%; min-height: 220px; padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-family: var(--display); font-size: 0.9rem; }
+
+.types { list-style: none; counter-reset: t; padding: 0; margin: 0; display: grid; gap: 16px; }
+.types > li { counter-increment: t; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px 16px 64px; position: relative; }
+.types > li::before {
+  content: counter(t); position: absolute; left: 18px; top: 16px; width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--teal); color: var(--paper);
+  font-family: var(--display); font-weight: 700; font-size: 0.95rem;
+}
+.types h2 { font-size: 1.1rem; margin: 4px 0 8px; }
+.types h2 span { font-weight: 400; color: var(--muted); font-size: 0.9rem; }
+.types ol { margin: 0; padding-left: 1.3em; list-style: lower-alpha; font-size: 1.02rem; }
+.types ol li { margin: 0 0 6px; }
+
+/* ---------- opening prayer ---------- */
+.prayer { margin: 0 0 2em; padding: 16px 22px 16px 20px; max-width: 66ch; background: rgba(200, 150, 62, 0.11);
+  border-left: 4px solid #C8963E; border-radius: 0 8px 8px 0; }
+.reader .prayer p { margin: 0; max-width: none; }
+.reader .prayer .prayer-label { font-family: var(--display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em;
+  text-transform: uppercase; color: #9A6B1E; margin: 0 0 6px; }
+.reader .prayer .prayer-text { font-style: italic; font-size: 1.06rem; line-height: 1.6; }
+:root[data-theme="dark"] .reader .prayer .prayer-label { color: #E2B866; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .reader .prayer .prayer-label { color: #E2B866; } }
+@media print { .prayer { background: none; } }
+
+/* ---------- master questions and summary ---------- */
+.mq-box { margin: 1.4em 0 1.6em; padding: 18px 20px 6px; border: 1px solid var(--line); border-top: 3px solid var(--teal); border-radius: 0 0 8px 8px; background: var(--panel); max-width: 40em; }
+.mq-box h3 { font-family: var(--display); font-size: 1.05rem; margin: 0 0 8px; color: var(--teal); letter-spacing: 0.02em; }
+.welcome .mq-box p, .mq-box p { margin: 0 0 12px; font-size: 0.97rem; font-family: var(--display); max-width: none; line-height: 1.5; }
+.mq-list { margin: 0 0 12px; padding: 0; list-style: none; }
+.mq-list li { margin: 0 0 10px; font-family: var(--display); font-size: 0.97rem; line-height: 1.5; }
+.mq-list b, .mq-q .q-text b, .sm-q b { color: var(--teal); font-weight: 700; letter-spacing: 0.04em; }
+.mq { margin: 2.4em 0 0.4em; padding-top: 1.2em; border-top: 2px solid var(--teal); }
+.mq-lead { font-family: var(--display); color: var(--muted); margin: 0 0 0.6em; }
+.mq-q textarea { min-height: 120px; }
+.summary-card { border-color: var(--teal); background: var(--panel); }
+.summary-card .card-num, .deeper-card .card-num { padding: 9px 12px 7px; font-size: 0.72rem; letter-spacing: 0.24em; }
+.chapmenu-panel .end-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.chapmenu-panel .end-links .deeper-link { margin-top: 0; }
+.page.summary { max-width: 860px; }
+.sm-part { margin: 0 0 40px; scroll-margin-top: 80px; }
+.sm-part h2 { font-size: var(--step-2); margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.sm-q { font-family: var(--display); font-size: 1.02rem; line-height: 1.55; margin: 0 0 14px; padding: 12px 16px; background: var(--panel); border-left: 3px solid var(--teal); border-radius: 0 6px 6px 0; }
+.sm-part > p { font-size: 1.05rem; margin: 0 0 14px; }
+.sm-part p.sm-close { margin: 16px 0 0; font-style: italic; }
+.sm-respond { scroll-margin-top: 80px; }
+.sm-respond h2 { font-size: var(--step-2); margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+
+.card-art { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 18px 20px 46px;
+  background: linear-gradient(135deg, #0F6B6F 0%, #2F4858 100%); color: #fff; }
+.card-art span { font-family: var(--display); font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.92; }
+.card-art span.big { font-family: var(--body); font-size: 1.7rem; letter-spacing: 0; text-transform: none; opacity: 1; }
+.text-hero { margin: 0 0 22px; border-radius: 8px; padding: 34px 28px; background: linear-gradient(135deg, #0F6B6F 0%, #2F4858 100%); color: #fff; }
+.text-hero span { display: inline-block; font-family: var(--display); font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; margin: 2px 14px 2px 0; opacity: 0.95; }
+
+/* ---------- going deeper ---------- */
+.deeper-card { border-color: var(--teal); background: var(--panel); }
+.chapmenu-panel .deeper-link { display: block; margin-top: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; text-align: center; text-decoration: none; color: var(--teal); font-weight: 600; font-size: 0.9rem; }
+.chapmenu-panel .deeper-link:hover, .chapmenu-panel .deeper-link[aria-current="page"] { border-color: var(--teal); background: var(--teal-soft); }
+.page.deeper { max-width: 900px; }
+.deeper-hero { margin: 0 0 22px; border-radius: 8px; overflow: hidden; aspect-ratio: 16 / 7; background: #222; }
+.deeper-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.deeper-toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px; }
+.deeper-toc button { font-family: var(--display); font-size: 0.85rem; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.deeper-toc button:hover { border-color: var(--teal); color: var(--teal); }
+.dg { margin: 0 0 42px; scroll-margin-top: 80px; }
+.dg h2 { font-size: var(--step-2); margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.dg h3 { font-size: 1.05rem; margin: 24px 0 10px; }
+.dg > p { margin: 0 0 14px; font-size: 1.05rem; }
+.dg-facts { margin: 0; }
+.dg-facts div { display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.dg-facts dt { font-family: var(--display); font-weight: 700; font-size: 0.9rem; color: var(--teal); }
+.dg-facts dd { margin: 0; font-size: 1.02rem; }
+.dg-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.dg-list li { padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 0 6px 6px 0; font-size: 1.02rem; }
+.dg-list strong { display: block; font-family: var(--display); font-size: 0.92rem; margin-bottom: 3px; }
+.dg-bar { display: flex; height: 36px; border-radius: 6px; overflow: hidden; margin: 4px 0 4px; }
+.dg-bar a { display: block; min-width: 5px; }
+.dg-bar a:hover { filter: brightness(1.15); }
+.dg-scale { position: relative; height: 16px; font-family: var(--display); font-size: 0.72rem; color: var(--muted); margin: 0 0 18px; }
+.dg-scale span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.dg-scale span:first-child { transform: none; }
+.dg-scale span:last-child { transform: translateX(-100%); }
+.dg-table { width: 100%; border-collapse: collapse; font-size: 0.96rem; margin: 0 0 8px; }
+.dg-table th { text-align: left; font-family: var(--display); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 8px 10px; border-bottom: 2px solid var(--line); }
+.dg-table td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.dg-table td.sec { font-family: var(--display); font-weight: 600; font-size: 0.92rem; }
+.dg-table td.chs { font-family: var(--display); font-size: 0.92rem; white-space: nowrap; }
+.dg-table .kv { display: block; color: var(--muted); font-style: italic; margin-top: 2px; }
+.dg-sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; }
+.dg-rounds { width: 100%; border-collapse: collapse; font-family: var(--display); font-size: 0.88rem; text-align: center; margin: 0 0 8px; }
+.dg-rounds th, .dg-rounds td { border: 1px solid var(--line); padding: 7px 4px; }
+.dg-rounds th { background: var(--panel); font-size: 0.78rem; }
+.dg-rounds th:first-child, .dg-rounds td:first-child { text-align: left; padding-left: 10px; }
+.dg-rounds .job { color: var(--teal); font-weight: 600; }
+.dg-note { font-family: var(--display); font-size: 0.86rem; color: var(--muted); margin: 0 0 10px; }
+.dg-themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin: 0 0 8px; }
+.dg-themes div { padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.dg-themes h4 { margin: 0 0 6px; font-family: var(--display); font-size: 0.98rem; color: var(--teal); }
+.dg-themes p { margin: 0; font-size: 0.98rem; }
+.dg-journey { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 6px; align-items: center; }
+.dg-journey li { padding: 7px 12px; border-radius: 999px; background: var(--teal-soft); border: 1px solid var(--line); font-family: var(--display); font-size: 0.86rem; }
+.dg-journey li span { color: var(--muted); margin-left: 6px; font-size: 0.78rem; }
+.dg-journey li.arr { background: none; border: 0; padding: 0 2px; color: var(--muted); }
+.dg-res { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.dg-res li { padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.dg-res a { font-family: var(--display); font-weight: 600; font-size: 1.02rem; }
+.dg-res p { margin: 4px 0 2px; font-size: 0.98rem; }
+.dg-res small { font-family: var(--display); color: var(--muted); font-size: 0.78rem; word-break: break-all; }
+@media (max-width: 640px) {
+  .dg-facts div { grid-template-columns: 1fr; gap: 2px; }
+  .dg-table thead { display: none; }
+  .dg-table, .dg-table tbody, .dg-table tr, .dg-table td { display: block; width: 100%; }
+  .dg-table tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .dg-table td { border: 0; padding: 2px 0; }
+  .dg-table td.chs::before { content: attr(data-l) " "; color: var(--muted); }
+  .dg-table td.chs { font-size: 0.86rem; }
+  .dg-rounds { font-size: 0.76rem; }
+  .dg-rounds th, .dg-rounds td { padding: 6px 2px; }
+  .deeper-hero { aspect-ratio: 16 / 9; }
+}
+
+footer.site { border-top: 1px solid var(--line); font-family: var(--display); font-size: 0.8rem; color: var(--muted); }
+footer.site .wrap { padding-top: 24px; padding-bottom: 32px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+@media (max-width: 960px) {
+  .chapter-grid { grid-template-columns: minmax(0, 1fr); padding-top: 20px; }
+  .guide { display: none; }
+  .guide-mobile { display: block; margin: 0 0 22px; font-family: var(--display); font-size: 0.95rem; }
+  .guide-mobile summary { cursor: pointer; font-weight: 600; padding: 10px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+  .guide-mobile ol { margin: 10px 0 0; padding-left: 1.3em; }
+  .guide-mobile li { margin: 4px 0; }
+  .guide-mobile li button { background: none; border: 0; padding: 2px 0; color: var(--teal); cursor: pointer; text-align: left; text-decoration: underline; text-underline-offset: 0.18em; }
+  .welcome, .about { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  body { font-size: 1.0625rem; }
+  .cover { grid-template-columns: 1fr; }
+  .cover-img { max-width: 220px; }
+  .feature { grid-template-columns: 1fr; }
+  .navlabel { display: none; }
+  .topbar-inner { gap: 4px; padding: 8px 12px; }
+  .brand { font-size: 0.72rem; letter-spacing: 0.08em; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .band .meta { display: none; }
+  .hero { margin-top: 12px; border-radius: 4px; }
+  .pager { grid-template-columns: 1fr; }
+  .pager .next { grid-column: 1; }
+  .chapmenu-panel { position: fixed; left: 12px; right: 12px; top: 56px; width: auto; max-height: calc(100vh - 68px); max-height: calc(100dvh - 68px); overflow-y: auto; overscroll-behavior: contain; }
+  .types > li { padding-left: 20px; padding-top: 58px; }
+}
+/* ---------- app ---------- */
+.backbtn { display: none; }
+/* ---------- link back to the Visual Bible library ---------- */
+.libbtn { color: var(--muted); padding-left: 8px; padding-right: 12px; margin-left: -8px; border-radius: 6px 0 0 6px; position: relative; }
+.libbtn::after { content: ""; position: absolute; right: 0; top: 7px; bottom: 7px; border-right: 1px solid var(--line); }
+.libbtn:hover, .libbtn:focus-visible { color: var(--teal); }
+.chapmenu-panel .lib-link { margin-top: 8px; color: var(--muted); font-weight: 500; }
+.chapmenu-panel .lib-link:hover { color: var(--teal); }
+@media (max-width: 680px) { .libbtn { margin-left: -4px; padding: 6px 9px 6px 6px; } }
+@media (max-width: 360px) { .topbar-inner .navbtn { padding-left: 6px; padding-right: 6px; } .topbar-inner .libbtn { padding-right: 8px; } }
+@media (max-width: 680px) { .standalone .topbar-inner .navbtn { padding-left: 7px; padding-right: 7px; } .standalone .topbar-inner .libbtn { padding-right: 8px; } }
+@media (max-width: 360px) { .standalone .topbar-inner .navbtn { padding-left: 4px; padding-right: 4px; } .standalone .brand { letter-spacing: 0.03em; } }
+/* brand-fit: tighten a long title only when it would be cut off */
+.brand.fit1 { letter-spacing: 0.02em; }
+.brand.fit2 { letter-spacing: 0; font-size: 0.66rem; }
+.topbar-inner.tight { gap: 2px; }
+.topbar-inner.tight .navbtn { padding-left: 3px; padding-right: 3px; }
+.brand.fit3 { font-size: 0.58rem; }
+.standalone .backbtn:not([hidden]) { display: inline-flex; padding: 6px 8px; margin-left: -6px; }
+.install-card {
+  display: flex; gap: 16px; align-items: flex-start; justify-content: space-between;
+  margin: 20px 0 0; padding: 16px 18px; border-radius: 8px; background: var(--teal-soft); border: 1px solid var(--teal);
+  font-family: var(--display); font-size: 0.95rem; line-height: 1.45;
+}
+.install-card strong { display: block; margin-bottom: 4px; }
+.install-card p { margin: 0; }
+.install-card svg { vertical-align: -3px; }
+.install-card button { flex: none; background: none; border: 0; color: var(--teal); font-weight: 600; cursor: pointer; padding: 4px 0; }
+.steps { counter-reset: s; list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 12px; }
+.steps li { counter-increment: s; position: relative; padding: 14px 18px 14px 58px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; font-family: var(--display); font-size: 1rem; line-height: 1.45; }
+.steps li::before { content: counter(s); position: absolute; left: 16px; top: 12px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--teal); color: var(--paper); font-weight: 700; font-size: 0.9rem; }
+.steps svg { vertical-align: -3px; }
+.page h2.sub { font-size: 1.15rem; margin: 30px 0 12px; }
+.page ul.notes { font-family: var(--display); font-size: 0.98rem; line-height: 1.5; padding-left: 1.2em; margin: 0 0 1em; }
+.page ul.notes li { margin: 0 0 8px; }
+.toast {
+  position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 50;
+  display: flex; gap: 14px; align-items: center; max-width: calc(100% - 32px);
+  background: var(--ink); color: var(--paper); border-radius: 8px; padding: 12px 16px; font-family: var(--display); font-size: 0.92rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+.toast[hidden] { display: none; }
+.toast button { background: none; border: 0; color: var(--paper); font-weight: 700; text-decoration: underline; cursor: pointer; padding: 0; white-space: nowrap; flex: none; }
+footer.site a { color: inherit; }
+
+/* ---------- highlights ---------- */
+mark.hl { color: inherit; background: transparent; border-radius: 2px; cursor: pointer; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+mark.hl[data-c="green"] { background: var(--hl-green); }
+mark.hl[data-c="blue"] { background: var(--hl-blue); }
+.hlbar {
+  position: fixed; z-index: 60; display: flex; align-items: center; gap: 2px; padding: 5px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  box-shadow: 0 8px 26px rgba(0,0,0,0.2); font-family: var(--display); font-size: 0.85rem;
+  -webkit-user-select: none; user-select: none; touch-action: manipulation;
+}
+.hlbar[hidden] { display: none; }
+.hlbar button {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 6px 12px;
+  border: 0; border-radius: 999px; background: none; color: var(--ink); cursor: pointer; font-weight: 500; white-space: nowrap;
+}
+.hlbar button:hover, .hlbar button:focus-visible { background: var(--panel); }
+.hlbar .sep { width: 1px; align-self: stretch; margin: 6px 3px; background: var(--line); }
+.sw { display: inline-block; width: 18px; height: 18px; flex: none; border-radius: 50%; border: 1px solid rgba(0,0,0,0.18); vertical-align: -3px; }
+.sw.green { background: var(--hl-green); }
+.sw.blue { background: var(--hl-blue); }
+.hlbar button[aria-pressed="true"] .sw { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--teal); }
+.hl-tools { color: var(--muted); }
+.hl-tools p { margin: 0 0 8px; line-height: 1.4; }
+.hl-tools .hl-count { color: var(--ink); font-variant-numeric: tabular-nums; }
+.linkbtn {
+  background: none; border: 0; padding: 2px 0; margin-right: 14px; color: var(--teal); cursor: pointer;
+  font-family: var(--display); font-size: inherit; text-decoration: underline; text-underline-offset: 0.18em;
+}
+.guide-mobile .hl-tools { margin: 14px 0 4px; padding-top: 10px; border-top: 1px solid var(--line); }
+.guide-mobile .hl-tools h3 { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 6px; color: var(--muted); }
+/* ---------- study links (below Highlights) ---------- */
+.study-links { margin: 22px 0 0; }
+.study-links ul { list-style: none; margin: 0; padding: 0; }
+.study-links li { margin: 0 0 8px; }
+.study-links a { display: block; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; color: var(--teal); font-weight: 600; line-height: 1.3; }
+.study-links a:hover, .study-links a:focus-visible { border-color: var(--teal); background: var(--teal-soft); }
+.study-links small { display: block; margin-top: 2px; font-weight: 400; font-size: 0.78rem; color: var(--muted); }
+.guide-mobile .study-links { margin: 14px 0 4px; padding-top: 10px; border-top: 1px solid var(--line); }
+.guide-mobile .study-links h3 { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 6px; color: var(--muted); }
+.hl-review { margin: 40px 0 0; padding-top: 8px; border-top: 1px solid var(--line); }
+.hl-review .toolbar { margin-bottom: 18px; }
+.hl-list { list-style: none; padding: 0; margin: 0 0 8px; }
+.hl-list li { display: grid; grid-template-columns: 18px 1fr; gap: 4px 12px; margin: 0 0 16px; }
+.hl-list .sw { margin-top: 5px; }
+.hl-list .hl-text { margin: 0; }
+.hl-list .hl-acts { grid-column: 2; font-size: 0.85rem; }
+.about .ai-note { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+.about .ai-note h3 { color: var(--ink); margin-bottom: 10px; }
+.about .verse-quote { font-style: italic; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="navbtn backbtn" type="button" id="back-btn" aria-label="Back" hidden><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3.5L5.5 9l5.5 5.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <a class="navbtn libbtn" href="https://ralphennis.com/visual-bible" id="nav-library" aria-label="Visual Bible: all books" title="All Visual Bible books"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5h3v11H2zM6 2.5h3v11H6z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round"/><path d="M10.2 3.6l2.7-.7 2.3 10.2-2.7.7z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round"/></svg><span class="navlabel">Visual Bible</span></a>
+    <a class="brand" href="#home">Visual <span>Ephesians</span></a>
+    <details class="chapmenu" id="chapmenu">
+      <summary class="navbtn" id="chapmenu-btn" aria-label="Choose a chapter">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12M2 8h12M2 13h12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+        <span class="navlabel">Chapters</span>
+      </summary>
+      <div class="chapmenu-panel">
+        <p>Ephesians</p>
+        <div class="chapgrid" id="chapgrid"></div>
+        <div class="end-links"><a class="deeper-link" href="#summary" id="nav-summary">Summary</a><a class="deeper-link" href="#deeper" id="nav-deeper">Going Deeper</a></div><a class="deeper-link lib-link" href="https://ralphennis.com/visual-bible">← All Visual Bible books</a>
+      </div>
+    </details>
+    <a class="navbtn" href="#discussion" id="nav-discussion"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg><span class="navlabel">Group guide</span></a>
+    <a class="navbtn" href="#responses" id="nav-responses"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.5V3.5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v10l-5-3z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg><span class="navlabel">My responses</span> <span class="count" id="resp-count">0</span></a>
+    <button class="navbtn" type="button" id="search-btn" aria-expanded="false" aria-controls="searchbar"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="navlabel">Search</span></button>
+  </div>
+  <div class="searchbar" id="searchbar" hidden>
+    <div class="searchbar-inner">
+      <label class="sr-only" for="search-input">Search Ephesians and the reflection questions</label>
+      <input id="search-input" type="search" placeholder="Search the text and questions, e.g. “grace”, “love”, “armor”" autocomplete="off">
+      <ul class="results" id="results"></ul>
+      <p class="results-note" id="results-note"></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Visual Ephesians · Photographs from <a href="https://pixabay.com">Pixabay</a> · <a href="#credits">Photo credits</a></span>
+    <span>Scripture: World English Bible (WEB), public domain.</span>
+    <a href="https://ralphennis.com/visual-bible">Visual Bible Project: all books</a>
+    <a href="#install">Install Visual Ephesians on your phone</a>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" hidden><span id="toast-text"></span><button type="button" id="toast-btn"></button></div>
+
+<script type="application/json" id="book-data">{"cover":{"src":"img/cover.jpg","w":853,"h":1280,"alt":"The ruins of the Library of Celsus at Ephesus"},"coverAlt":"The ruins of the Library of Celsus at Ephesus","welcome":["Paul wrote Ephesians from prison to believers in the great city of Ephesus. He begins with praise for all God has done: he “has blessed us with every spiritual blessing in the heavenly places in Christ” (1:3). We were dead in sin, “But God, being rich in mercy” (2:4), saved us: “for by grace you have been saved through faith” (2:8). Christ has made Jews and Gentiles one family, and Paul prays that we will “know Christ’s love which surpasses knowledge” (3:19). Then he shows how to live as God’s people, ending with a call to “Put on the whole armor of God” (6:11).","Visual Ephesians sets the full text of Ephesians, in the World English Bible, beside photographs and questions for reflection. The photographs are not pictures of Bible scenes. They are images from everyday life, chosen to help you connect your own life with the message of Ephesians.","As you read, take time with each image. Notice what you see and what you feel. The questions are marked HEAD, HEART and ACTION. Head questions help you understand what the passage says. Heart questions invite you to notice your feelings and attitudes before God. Action questions ask what you will do in response. Use them on your own, with a friend or in a group. The goal is to link LIFE and SCRIPTURE through IMAGES.","You can write your responses right on the page, in the boxes beneath each question, and highlight words in the text that speak to you.","At the end of the book, after Ephesians 6, you will find two more sections. The Summary reviews the Master Questions for the whole book of Ephesians, with boxes for your responses. Going Deeper is a short study guide with an overview of the author and the book, historical and cultural insights, a chart of the whole book, its major themes and emotions, and free online resources such as Blue Letter Bible, commentaries and videos."],"strips":[{"src":"img/welcome-1.jpg","w":810,"h":1280,"alt":"An old handwritten letter"},{"src":"img/welcome-2.jpg","w":857,"h":1280,"alt":"A single candle burning in the dark"},{"src":"img/welcome-3.jpg","w":960,"h":1280,"alt":"A lone tree in a field at sunrise"}],"chapters":[{"num":1,"hero":{"src":"img/eph01-hero.jpg","w":1100,"h":667,"alt":"Sun rays bursting through the clouds"},"blocks":[{"type":"h2","text":"Greeting"},{"type":"p","html":"<sup class=\"v\">1<\/sup> Paul, an apostle of Christ Jesus through the will of God, to the saints who are at Ephesus, and the faithful in Christ Jesus: <sup class=\"v\">2<\/sup> Grace to you and peace from God our Father and the Lord Jesus Christ."},{"type":"q","id":"1.1","field":"q1","text":"<b>Heart:<\/b> Paul greets the church with “Grace to you and peace from God our Father and the Lord Jesus Christ” (v. 2). What would it mean for you to receive grace and peace today?"},{"type":"h2","text":"Every Spiritual Blessing in Christ"},{"type":"p","html":"<sup class=\"v\">3<\/sup> Blessed be the God and Father of our Lord Jesus Christ, who has blessed us with every spiritual blessing in the heavenly places in Christ, <sup class=\"v\">4<\/sup> even as he chose us in him before the foundation of the world, that we would be holy and without defect before him in love,"},{"type":"q","id":"1.2","field":"q2","text":"<b>Head:<\/b> Look at the image that opens this chapter. God “has blessed us with every spiritual blessing in the heavenly places in Christ” (v. 3). What spiritual blessings does Paul name in verses 3-14? Which are you most thankful for right now?"},{"type":"q","id":"1.3","field":"q3","text":"<b>Heart:<\/b> God “chose us in him before the foundation of the world” (v. 4). How does it feel to know that God chose you before you were born?"},{"type":"img","src":"img/eph01-v05.jpg","w":1100,"h":732,"alt":"A small child lifted high into the sky"},{"type":"p","html":"<sup class=\"v\">5<\/sup> having predestined us for adoption as children through Jesus Christ to himself, according to the good pleasure of his desire, <sup class=\"v\">6<\/sup> to the praise of the glory of his grace, by which he freely gave us favor in the Beloved, <sup class=\"v\">7<\/sup> in whom we have our redemption through his blood, the forgiveness of our trespasses, according to the riches of his grace, <sup class=\"v\">8<\/sup> which he made to abound toward us in all wisdom and prudence, <sup class=\"v\">9<\/sup> making known to us the mystery of his will, according to his good pleasure which he purposed in him <sup class=\"v\">10<\/sup> to an administration of the fullness of the times, to sum up all things in Christ, the things in the heavens and the things on the earth, in him. <sup class=\"v\">11<\/sup> We were also assigned an inheritance in him, having been foreordained according to the purpose of him who does all things after the counsel of his will, <sup class=\"v\">12<\/sup> to the end that we should be to the praise of his glory, we who had before hoped in Christ."},{"type":"q","id":"1.4","field":"q4","text":"<b>Head:<\/b> Consider the image of the father and child. God “predestined us for adoption as children through Jesus Christ” (v. 5). What does adoption show about how God sees those who belong to him?"},{"type":"q","id":"1.5","field":"q5","text":"<b>Head:<\/b> “In whom we have our redemption through his blood, the forgiveness of our trespasses, according to the riches of his grace” (v. 7). What do the words redemption and forgiveness mean here? How have you experienced the riches of God’s grace?"},{"type":"img","src":"img/eph01-v13.jpg","w":1100,"h":734,"alt":"A red wax seal with its brass stamp"},{"type":"p","html":"<sup class=\"v\">13<\/sup> In him you also, having heard the word of the truth, the Good News of your salvation—in whom, having also believed, you were sealed with the promised Holy Spirit, <sup class=\"v\">14<\/sup> who is a pledge of our inheritance, to the redemption of God’s own possession, to the praise of his glory."},{"type":"q","id":"1.6","field":"q6","text":"<b>Head:<\/b> Look at the image of the seal. “You were sealed with the promised Holy Spirit, who is a pledge of our inheritance” (v. 13-14). What was a seal used for in Paul’s day? What does it mean to be marked as belonging to God?"},{"type":"h2","text":"Paul’s Prayer for Wisdom"},{"type":"p","html":"<sup class=\"v\">15<\/sup> For this cause I also, having heard of the faith in the Lord Jesus which is among you, and the love which you have toward all the saints, <sup class=\"v\">16<\/sup> don’t cease to give thanks for you, making mention of you in my prayers, <sup class=\"v\">17<\/sup> that the God of our Lord Jesus Christ, the Father of glory, may give to you a spirit of wisdom and revelation in the knowledge of him,"},{"type":"img","src":"img/eph01-v18.jpg","w":1100,"h":733,"alt":"A close-up of an eye"},{"type":"p","html":"<sup class=\"v\">18<\/sup> having the eyes of your hearts enlightened, that you may know what is the hope of his calling, and what are the riches of the glory of his inheritance in the saints, <sup class=\"v\">19<\/sup> and what is the exceeding greatness of his power toward us who believe, according to that working of the strength of his might <sup class=\"v\">20<\/sup> which he worked in Christ, when he raised him from the dead and made him to sit at his right hand in the heavenly places, <sup class=\"v\">21<\/sup> far above all rule, authority, power, dominion, and every name that is named, not only in this age, but also in that which is to come. <sup class=\"v\">22<\/sup> He put all things in subjection under his feet, and gave him to be head over all things for the assembly, <sup class=\"v\">23<\/sup> which is his body, the fullness of him who fills all in all."},{"type":"q","id":"1.7","field":"q7","text":"<b>Heart:<\/b> Consider the image of the eye. Paul prays for “the eyes of your hearts enlightened, that you may know what is the hope of his calling” (v. 18). What would you like God to open the eyes of your heart to see?"},{"type":"q","id":"1.8","field":"q8","text":"<b>Action:<\/b> Paul speaks of “the exceeding greatness of his power toward us who believe” (v. 19), the same power that raised Christ from the dead (v. 20). Where do you need that power in your life? What step will you take this week trusting in it?"},{"type":"q","id":"1.9","field":"q9","text":"<b>Action:<\/b> Paul says he does not stop giving thanks and praying for his friends (v. 16). Whom will you thank God for and pray for this week?"},{"type":"q","id":"1.10","field":"q10","text":"<b>Heart:<\/b> Look back over the images in this chapter. Which one helps you sense that God has “blessed us with every spiritual blessing” (v. 3)? Why?"}],"prayer":"God, you chose us in Christ before the foundation of the world (1:4). Give me wisdom as I read, and open the eyes of my heart."},{"num":2,"hero":{"src":"img/eph02-hero.jpg","w":1100,"h":733,"alt":"A green shoot growing from a cut tree stump"},"blocks":[{"type":"h2","text":"Made Alive in Christ"},{"type":"p","html":"<sup class=\"v\">1<\/sup> You were made alive when you were dead in transgressions and sins, <sup class=\"v\">2<\/sup> in which you once walked according to the course of this world, according to the prince of the power of the air, the spirit who now works in the children of disobedience. <sup class=\"v\">3<\/sup> We also all once lived among them in the lusts of our flesh, doing the desires of the flesh and of the mind, and were by nature children of wrath, even as the rest. <sup class=\"v\">4<\/sup> But God, being rich in mercy, for his great love with which he loved us, <sup class=\"v\">5<\/sup> even when we were dead through our trespasses, made us alive together with Christ—by grace you have been saved— <sup class=\"v\">6<\/sup> and raised us up with him, and made us to sit with him in the heavenly places in Christ Jesus, <sup class=\"v\">7<\/sup> that in the ages to come he might show the exceeding riches of his grace in kindness toward us in Christ Jesus;"},{"type":"q","id":"2.1","field":"q11","text":"<b>Heart:<\/b> Look at the image that opens this chapter. “You were made alive when you were dead in transgressions and sins” (v. 1). What does it mean to you to be made alive in Christ?"},{"type":"q","id":"2.2","field":"q12","text":"<b>Heart:<\/b> “But God, being rich in mercy, for his great love with which he loved us” (v. 4). How does knowing God’s great love change the way you see yourself?"},{"type":"img","src":"img/eph02-v08.jpg","w":1100,"h":733,"alt":"Hands giving a wrapped gift"},{"type":"p","html":"<sup class=\"v\">8<\/sup> for by grace you have been saved through faith, and that not of yourselves; it is the gift of God, <sup class=\"v\">9<\/sup> not of works, that no one would boast. <sup class=\"v\">10<\/sup> For we are his workmanship, created in Christ Jesus for good works, which God prepared before that we would walk in them."},{"type":"q","id":"2.3","field":"q13","text":"<b>Head:<\/b> Consider the image of the gift. “For by grace you have been saved through faith, and that not of yourselves; it is the gift of God, not of works, that no one would boast” (v. 8-9). Why must salvation be a gift and not something we earn? Why is it sometimes hard to accept a gift we cannot earn?"},{"type":"q","id":"2.4","field":"q14","text":"<b>Action:<\/b> “For we are his workmanship, created in Christ Jesus for good works” (v. 10). What good works might God have prepared for you? What is one you will do this week?"},{"type":"h2","text":"One in Christ"},{"type":"p","html":"<sup class=\"v\">11<\/sup> Therefore remember that once you, the Gentiles in the flesh, who are called “uncircumcision” by that which is called “circumcision” (in the flesh, made by hands), <sup class=\"v\">12<\/sup> that you were at that time separate from Christ, alienated from the commonwealth of Israel, and strangers from the covenants of the promise, having no hope and without God in the world. <sup class=\"v\">13<\/sup> But now in Christ Jesus you who once were far off are made near in the blood of Christ."},{"type":"q","id":"2.5","field":"q15","text":"<b>Heart:<\/b> Paul reminds his readers that they were once “having no hope and without God in the world” (v. 12). When have you felt far from God? What brought you near?"},{"type":"img","src":"img/eph02-v14.jpg","w":1100,"h":733,"alt":"Light shining through a hole in a section of the Berlin Wall"},{"type":"p","html":"<sup class=\"v\">14<\/sup> For he is our peace, who made both one, and broke down the middle wall of separation, <sup class=\"v\">15<\/sup> having abolished in his flesh the hostility, the law of commandments contained in ordinances, that he might create in himself one new man of the two, making peace, <sup class=\"v\">16<\/sup> and might reconcile them both in one body to God through the cross, having killed the hostility through it. <sup class=\"v\">17<\/sup> He came and preached peace to you who were far off and to those who were near. <sup class=\"v\">18<\/sup> For through him we both have our access in one Spirit to the Father."},{"type":"q","id":"2.6","field":"q16","text":"<b>Action:<\/b> Look at the image of the broken wall. Christ “broke down the middle wall of separation” (v. 14). What walls divide people today? How will you help break one down this week?"},{"type":"q","id":"2.7","field":"q17","text":"<b>Action:<\/b> “For he is our peace” (v. 14). Where do you need Christ’s peace in your relationships? What step toward peace will you take?"},{"type":"h2","text":"God’s Holy Temple"},{"type":"p","html":"<sup class=\"v\">19<\/sup> So then you are no longer strangers and foreigners, but you are fellow citizens with the saints and of the household of God,"},{"type":"img","src":"img/eph02-v20.jpg","w":1100,"h":733,"alt":"The corner of an old stone wall"},{"type":"p","html":"<sup class=\"v\">20<\/sup> being built on the foundation of the apostles and prophets, Christ Jesus himself being the chief cornerstone; <sup class=\"v\">21<\/sup> in whom the whole building, fitted together, grows into a holy temple in the Lord; <sup class=\"v\">22<\/sup> in whom you also are built together for a habitation of God in the Spirit."},{"type":"q","id":"2.8","field":"q18","text":"<b>Head:<\/b> Consider the image of the cornerstone. You are “being built on the foundation of the apostles and prophets, Christ Jesus himself being the chief cornerstone” (v. 20). What does a cornerstone do for a building? What does it mean for Christ to be the cornerstone of your life?"},{"type":"q","id":"2.9","field":"q19","text":"<b>Heart:<\/b> “You are no longer strangers and foreigners, but you are fellow citizens with the saints and of the household of God” (v. 19). How does it feel to belong to God’s household?"},{"type":"q","id":"2.10","field":"q20","text":"<b>Head:<\/b> Choose one image from this chapter. How does it picture the truth that “by grace you have been saved through faith” (v. 8)?"}],"prayer":"Father in heaven, you are rich in mercy (2:4). Give me wisdom as I read, and help me rest in your grace."},{"num":3,"hero":{"src":"img/eph03-hero.jpg","w":1100,"h":730,"alt":"A heavy rusty chain"},"blocks":[{"type":"h2","text":"The Mystery Made Known"},{"type":"p","html":"<sup class=\"v\">1<\/sup> For this cause I, Paul, am the prisoner of Christ Jesus on behalf of you Gentiles, <sup class=\"v\">2<\/sup> if it is so that you have heard of the administration of that grace of God which was given me toward you, <sup class=\"v\">3<\/sup> how that by revelation the mystery was made known to me, as I wrote before in few words, <sup class=\"v\">4<\/sup> by which, when you read, you can perceive my understanding in the mystery of Christ, <sup class=\"v\">5<\/sup> which in other generations was not made known to the children of men, as it has now been revealed to his holy apostles and prophets in the Spirit, <sup class=\"v\">6<\/sup> that the Gentiles are fellow heirs and fellow members of the body, and fellow partakers of his promise in Christ Jesus through the Good News, <sup class=\"v\">7<\/sup> of which I was made a servant according to the gift of that grace of God which was given me according to the working of his power."},{"type":"q","id":"3.1","field":"q21","text":"<b>Head:<\/b> Look at the image that opens this chapter. Paul wrote as “the prisoner of Christ Jesus” (v. 1). How do you think Paul could still write about grace while in chains?"},{"type":"q","id":"3.2","field":"q22","text":"<b>Action:<\/b> The mystery revealed is “that the Gentiles are fellow heirs and fellow members of the body” (v. 6). Who might feel like an outsider in your church? How will you welcome them?"},{"type":"img","src":"img/eph03-v08.jpg","w":1100,"h":618,"alt":"A gold nugget"},{"type":"p","html":"<sup class=\"v\">8<\/sup> To me, the very least of all saints, was this grace given, to preach to the Gentiles the unsearchable riches of Christ, <sup class=\"v\">9<\/sup> and to make all men see what is the administration of the mystery which for ages has been hidden in God, who created all things through Jesus Christ, <sup class=\"v\">10<\/sup> to the intent that now through the assembly the manifold wisdom of God might be made known to the principalities and the powers in the heavenly places, <sup class=\"v\">11<\/sup> according to the eternal purpose which he accomplished in Christ Jesus our Lord. <sup class=\"v\">12<\/sup> In him we have boldness and access in confidence through our faith in him. <sup class=\"v\">13<\/sup> Therefore I ask that you may not lose heart at my troubles for you, which are your glory."},{"type":"q","id":"3.3","field":"q23","text":"<b>Heart:<\/b> Consider the image of the gold. Paul called himself “the very least of all saints” (v. 8), yet he was given grace to preach “the unsearchable riches of Christ” (v. 8). What riches have you found in Christ?"},{"type":"q","id":"3.4","field":"q24","text":"<b>Heart:<\/b> “In him we have boldness and access in confidence through our faith in him” (v. 12). How does it feel to come to God with confidence?"},{"type":"h2","text":"Paul’s Prayer for Strength"},{"type":"p","html":"<sup class=\"v\">14<\/sup> For this cause, I bow my knees to the Father of our Lord Jesus Christ, <sup class=\"v\">15<\/sup> from whom every family in heaven and on earth is named, <sup class=\"v\">16<\/sup> that he would grant you, according to the riches of his glory, that you may be strengthened with power through his Spirit in the inner person,"},{"type":"img","src":"img/eph03-v17.jpg","w":1100,"h":733,"alt":"Great tree roots spreading over the ground"},{"type":"p","html":"<sup class=\"v\">17<\/sup> that Christ may dwell in your hearts through faith, to the end that you, being rooted and grounded in love,"},{"type":"img","src":"img/eph03-v18.jpg","w":1100,"h":496,"alt":"The open sea stretching to the horizon"},{"type":"p","html":"<sup class=\"v\">18<\/sup> may be strengthened to comprehend with all the saints what is the width and length and height and depth, <sup class=\"v\">19<\/sup> and to know Christ’s love which surpasses knowledge, that you may be filled with all the fullness of God."},{"type":"q","id":"3.5","field":"q25","text":"<b>Head:<\/b> Paul says, “I bow my knees to the Father” (v. 14). What does Paul’s prayer in verses 14-19 teach you about how to pray for others?"},{"type":"q","id":"3.6","field":"q26","text":"<b>Action:<\/b> Look at the image of the roots. Paul prays that you will be “rooted and grounded in love” (v. 17). What helps your roots grow deep in God’s love? What will you do this week to help them grow deeper?"},{"type":"q","id":"3.7","field":"q27","text":"<b>Head:<\/b> Consider the image of the ocean. Paul prays that you would understand “the width and length and height and depth” of Christ’s love, which “surpasses knowledge” (v. 18-19). How would you describe the size of Christ’s love?"},{"type":"h2","text":"To Him Be the Glory"},{"type":"p","html":"<sup class=\"v\">20<\/sup> Now to him who is able to do exceedingly abundantly above all that we ask or think, according to the power that works in us, <sup class=\"v\">21<\/sup> to him be the glory in the assembly and in Christ Jesus to all generations forever and ever. Amen."},{"type":"q","id":"3.8","field":"q28","text":"<b>Heart:<\/b> “Now to him who is able to do exceedingly abundantly above all that we ask or think” (v. 20). What would you ask God for if you believed this fully?"},{"type":"q","id":"3.9","field":"q29","text":"<b>Heart:<\/b> Look back over the images in this chapter. Which one helps you imagine “the width and length and height and depth” (v. 18) of Christ’s love?"}],"prayer":"God, you are able to do far more than all that we ask or think (3:20). Give me wisdom as I read, and help me grasp how wide and deep Christ’s love is."},{"num":4,"hero":{"src":"img/eph04-hero.jpg","w":1100,"h":733,"alt":"A rowing team pulling together"},"blocks":[{"type":"h2","text":"Unity in the Body of Christ"},{"type":"p","html":"<sup class=\"v\">1<\/sup> I therefore, the prisoner in the Lord, beg you to walk worthily of the calling with which you were called, <sup class=\"v\">2<\/sup> with all lowliness and humility, with patience, bearing with one another in love, <sup class=\"v\">3<\/sup> being eager to keep the unity of the Spirit in the bond of peace. <sup class=\"v\">4<\/sup> There is one body and one Spirit, even as you also were called in one hope of your calling, <sup class=\"v\">5<\/sup> one Lord, one faith, one baptism, <sup class=\"v\">6<\/sup> one God and Father of all, who is over all and through all, and in us all."},{"type":"q","id":"4.1","field":"q30","text":"<b>Heart:<\/b> Look at the image that opens this chapter. Paul urges us to live “with all lowliness and humility, with patience, bearing with one another in love, being eager to keep the unity of the Spirit in the bond of peace” (v. 2-3). Which of these is hardest for you?"},{"type":"q","id":"4.2","field":"q31","text":"<b>Head:<\/b> “There is one body and one Spirit… one Lord, one faith, one baptism, one God and Father of all” (v. 4-6). What helps Christians stay united even when they disagree?"},{"type":"h2","text":"Gifts to Build Up the Body"},{"type":"p","html":"<sup class=\"v\">7<\/sup> But to each one of us, the grace was given according to the measure of the gift of Christ. <sup class=\"v\">8<\/sup> Therefore he says,"},{"type":"poem","lines":["“When he ascended on high,","he led captivity captive,","and gave gifts to people.”","<sup class=\"v\">9<\/sup> Now this, “He ascended”, what is it but that he also first descended into the lower parts of the earth? <sup class=\"v\">10<\/sup> He who descended is the one who also ascended far above all the heavens, that he might fill all things."]},{"type":"p","html":"<sup class=\"v\">11<\/sup> He gave some to be apostles; and some, prophets; and some, evangelists; and some, shepherds and teachers; <sup class=\"v\">12<\/sup> for the perfecting of the saints, to the work of serving, to the building up of the body of Christ, <sup class=\"v\">13<\/sup> until we all attain to the unity of the faith and of the knowledge of the Son of God, to a full grown man, to the measure of the stature of the fullness of Christ,"},{"type":"q","id":"4.3","field":"q32","text":"<b>Action:<\/b> Christ gave gifts to his people “for the perfecting of the saints, to the work of serving, to the building up of the body of Christ” (v. 12). What gift has God given you to build up others? How will you use it this week?"},{"type":"img","src":"img/eph04-v14.jpg","w":1100,"h":733,"alt":"A small boat tossed on a stormy sea"},{"type":"p","html":"<sup class=\"v\">14<\/sup> that we may no longer be children, tossed back and forth and carried about with every wind of doctrine, by the trickery of men, in craftiness, after the wiles of error; <sup class=\"v\">15<\/sup> but speaking truth in love, we may grow up in all things into him who is the head, Christ, <sup class=\"v\">16<\/sup> from whom all the body, being fitted and knit together through that which every joint supplies, according to the working in measure of each individual part, makes the body increase to the building up of itself in love."},{"type":"q","id":"4.4","field":"q33","text":"<b>Head:<\/b> Consider the image of the boat in the waves. Paul does not want us to be “tossed back and forth and carried about with every wind of doctrine” (v. 14). What helps believers stay steady in their faith?"},{"type":"q","id":"4.5","field":"q34","text":"<b>Head:<\/b> “Speaking truth in love, we may grow up in all things into him who is the head, Christ” (v. 15). Why do truth and love need each other?"},{"type":"h2","text":"The Old Life and the New"},{"type":"p","html":"<sup class=\"v\">17<\/sup> This I say therefore, and testify in the Lord, that you no longer walk as the rest of the Gentiles also walk, in the futility of their mind, <sup class=\"v\">18<\/sup> being darkened in their understanding, alienated from the life of God because of the ignorance that is in them, because of the hardening of their hearts. <sup class=\"v\">19<\/sup> They, having become callous, gave themselves up to lust, to work all uncleanness with greediness. <sup class=\"v\">20<\/sup> But you didn’t learn Christ that way, <sup class=\"v\">21<\/sup> if indeed you heard him, and were taught in him, even as truth is in Jesus:"},{"type":"img","src":"img/eph04-v22.jpg","w":1100,"h":733,"alt":"Butterflies emerging from their chrysalises"},{"type":"p","html":"<sup class=\"v\">22<\/sup> that you put away, as concerning your former way of life, the old man that grows corrupt after the lusts of deceit, <sup class=\"v\">23<\/sup> and that you be renewed in the spirit of your mind, <sup class=\"v\">24<\/sup> and put on the new man, who in the likeness of God has been created in righteousness and holiness of truth."},{"type":"q","id":"4.6","field":"q35","text":"<b>Heart:<\/b> Look at the image of the butterfly. Paul says to “put away… the old man” and “put on the new man” (v. 22-24). What old habits is God helping you put away? What new ones is he helping you put on?"},{"type":"h2","text":"Living as New People"},{"type":"p","html":"<sup class=\"v\">25<\/sup> Therefore putting away falsehood, speak truth each one with his neighbor. For we are members of one another."},{"type":"img","src":"img/eph04-v26.jpg","w":1100,"h":706,"alt":"A lone tree on a hill at sunset"},{"type":"p","html":"<sup class=\"v\">26<\/sup> “Be angry, and don’t sin.” Don’t let the sun go down on your wrath, <sup class=\"v\">27<\/sup> and don’t give place to the devil. <sup class=\"v\">28<\/sup> Let him who stole steal no more; but rather let him labor, producing with his hands something that is good, that he may have something to give to him who has need. <sup class=\"v\">29<\/sup> Let no corrupt speech proceed out of your mouth, but only what is good for building others up as the need may be, that it may give grace to those who hear. <sup class=\"v\">30<\/sup> Don’t grieve the Holy Spirit of God, in whom you were sealed for the day of redemption. <sup class=\"v\">31<\/sup> Let all bitterness, wrath, anger, outcry, and slander be put away from you, with all malice. <sup class=\"v\">32<\/sup> And be kind to one another, tender hearted, forgiving each other, just as God also in Christ forgave you."},{"type":"q","id":"4.7","field":"q36","text":"<b>Action:<\/b> Consider the image of the sunset. Paul writes, “Don’t let the sun go down on your wrath” (v. 26). Why is it wise not to carry anger overnight? Is there a conflict you need to settle today?"},{"type":"q","id":"4.8","field":"q37","text":"<b>Action:<\/b> “Let no corrupt speech proceed out of your mouth, but only what is good for building others up” (v. 29). Whom will you build up with your words this week?"},{"type":"q","id":"4.9","field":"q38","text":"<b>Heart:<\/b> “Be kind to one another, tender hearted, forgiving each other, just as God also in Christ forgave you” (v. 32). Who do you need to forgive? How does God’s forgiveness help you?"},{"type":"q","id":"4.10","field":"q39","text":"<b>Action:<\/b> Choose one image from this chapter. How does it remind you to be “kind to one another, tender hearted, forgiving each other” (v. 32)? Whom will you forgive this week?"}],"prayer":"Father in heaven, you are the one God and Father of all (4:6). Give me wisdom as I read, and help me keep the unity of the Spirit."},{"num":5,"hero":{"src":"img/eph05-hero.jpg","w":1100,"h":740,"alt":"A father and son walking together down a path"},"blocks":[{"type":"h2","text":"Imitators of God"},{"type":"p","html":"<sup class=\"v\">1<\/sup> Be therefore imitators of God, as beloved children. <sup class=\"v\">2<\/sup> Walk in love, even as Christ also loved us and gave himself up for us, an offering and a sacrifice to God for a sweet-smelling fragrance."},{"type":"q","id":"5.1","field":"q40","text":"<b>Head:<\/b> Look at the image that opens this chapter. “Be therefore imitators of God, as beloved children” (v. 1). How do children learn by imitating? What does it look like to imitate God?"},{"type":"q","id":"5.2","field":"q41","text":"<b>Heart:<\/b> “Walk in love, even as Christ also loved us and gave himself up for us” (v. 2). Who has shown you this kind of love?"},{"type":"p","html":"<sup class=\"v\">3<\/sup> But sexual immorality, and all uncleanness or covetousness, let it not even be mentioned among you, as becomes saints; <sup class=\"v\">4<\/sup> nor filthiness, nor foolish talking, nor jesting, which are not appropriate, but rather giving of thanks."},{"type":"p","html":"<sup class=\"v\">5<\/sup> Know this for sure, that no sexually immoral person, nor unclean person, nor covetous man, who is an idolater, has any inheritance in the Kingdom of Christ and God."},{"type":"p","html":"<sup class=\"v\">6<\/sup> Let no one deceive you with empty words. For because of these things, the wrath of God comes on the children of disobedience. <sup class=\"v\">7<\/sup> Therefore don’t be partakers with them."},{"type":"q","id":"5.3","field":"q42","text":"<b>Action:<\/b> Paul tells believers to replace foolish talk with “giving of thanks” (v. 4). What are you thankful for today? How will you make thanksgiving part of your conversations this week?"},{"type":"h2","text":"Children of Light"},{"type":"img","src":"img/eph05-v08.jpg","w":1100,"h":733,"alt":"Light coming through a window into a dark room"},{"type":"p","html":"<sup class=\"v\">8<\/sup> For you were once darkness, but are now light in the Lord. Walk as children of light, <sup class=\"v\">9<\/sup> for the fruit of the Spirit is in all goodness and righteousness and truth, <sup class=\"v\">10<\/sup> proving what is well pleasing to the Lord. <sup class=\"v\">11<\/sup> Have no fellowship with the unfruitful deeds of darkness, but rather even reprove them. <sup class=\"v\">12<\/sup> For it is a shame even to speak of the things which are done by them in secret. <sup class=\"v\">13<\/sup> But all things, when they are reproved, are revealed by the light, for everything that reveals is light. <sup class=\"v\">14<\/sup> Therefore he says, “Awake, you who sleep, and arise from the dead, and Christ will shine on you.”"},{"type":"q","id":"5.4","field":"q43","text":"<b>Head:<\/b> Consider the image of the light. “You were once darkness, but are now light in the Lord. Walk as children of light” (v. 8). What does it look like to walk as a child of light?"},{"type":"q","id":"5.5","field":"q44","text":"<b>Heart:<\/b> “Awake, you who sleep, and arise from the dead, and Christ will shine on you” (v. 14). Where do you need Christ to shine on you?"},{"type":"h2","text":"Living Wisely"},{"type":"p","html":"<sup class=\"v\">15<\/sup> Therefore watch carefully how you walk, not as unwise, but as wise,"},{"type":"img","src":"img/eph05-v16.jpg","w":1100,"h":829,"alt":"An hourglass with red sand"},{"type":"p","html":"<sup class=\"v\">16<\/sup> redeeming the time, because the days are evil. <sup class=\"v\">17<\/sup> Therefore don’t be foolish, but understand what the will of the Lord is. <sup class=\"v\">18<\/sup> Don’t be drunken with wine, in which is dissipation, but be filled with the Spirit, <sup class=\"v\">19<\/sup> speaking to one another in psalms, hymns, and spiritual songs; singing and making melody in your heart to the Lord; <sup class=\"v\">20<\/sup> giving thanks always concerning all things in the name of our Lord Jesus Christ, to God, even the Father;"},{"type":"q","id":"5.6","field":"q45","text":"<b>Action:<\/b> Look at the image of the hourglass. “Watch carefully how you walk, not as unwise, but as wise, redeeming the time” (v. 15-16). How will you use your time more wisely this week?"},{"type":"q","id":"5.7","field":"q46","text":"<b>Heart:<\/b> Paul encourages “speaking to one another in psalms, hymns, and spiritual songs” and “giving thanks always concerning all things” (v. 19-20). What song or hymn lifts your heart toward God?"},{"type":"h2","text":"Husbands and Wives"},{"type":"p","html":"<sup class=\"v\">21<\/sup> subjecting yourselves to one another in the fear of Christ."},{"type":"p","html":"<sup class=\"v\">22<\/sup> Wives, be subject to your own husbands, as to the Lord. <sup class=\"v\">23<\/sup> For the husband is the head of the wife, as Christ also is the head of the assembly, being himself the savior of the body. <sup class=\"v\">24<\/sup> But as the assembly is subject to Christ, so let the wives also be to their own husbands in everything."},{"type":"img","src":"img/eph05-v25.jpg","w":1100,"h":733,"alt":"An older woman’s hands with her wedding ring"},{"type":"p","html":"<sup class=\"v\">25<\/sup> Husbands, love your wives, even as Christ also loved the assembly, and gave himself up for it; <sup class=\"v\">26<\/sup> that he might sanctify it, having cleansed it by the washing of water with the word, <sup class=\"v\">27<\/sup> that he might present the assembly to himself gloriously, not having spot or wrinkle or any such thing; but that it should be holy and without defect. <sup class=\"v\">28<\/sup> Even so husbands also ought to love their own wives as their own bodies. He who loves his own wife loves himself. <sup class=\"v\">29<\/sup> For no man ever hated his own flesh; but nourishes and cherishes it, even as the Lord also does the assembly; <sup class=\"v\">30<\/sup> because we are members of his body, of his flesh and bones. <sup class=\"v\">31<\/sup> “For this cause a man will leave his father and mother, and will be joined to his wife. The two will become one flesh.” <sup class=\"v\">32<\/sup> This mystery is great, but I speak concerning Christ and of the assembly. <sup class=\"v\">33<\/sup> Nevertheless each of you must also love his own wife even as himself; and let the wife see that she respects her husband."},{"type":"q","id":"5.8","field":"q47","text":"<b>Head:<\/b> Consider the image of the aged hands wearing a wedding ring. “Husbands, love your wives, even as Christ also loved the assembly, and gave himself up for it” (v. 25). How does Christ’s self-giving love shape the way we love those closest to us?"},{"type":"q","id":"5.9","field":"q48","text":"<b>Action:<\/b> Paul begins this section with “subjecting yourselves to one another in the fear of Christ” (v. 21). What would mutual respect and care look like in your home or friendships? How will you show it this week?"},{"type":"q","id":"5.10","field":"q49","text":"<b>Head:<\/b> Look back over the images in this chapter. Which one best pictures what it means to “Walk as children of light” (v. 8)?"}],"prayer":"God, Christ loved us and gave himself up for us (5:2). Give me wisdom as I read, and help me walk in love."},{"num":6,"hero":{"src":"img/eph06-hero.jpg","w":1100,"h":733,"alt":"A suit of armor"},"blocks":[{"type":"h2","text":"Children and Parents"},{"type":"p","html":"<sup class=\"v\">1<\/sup> Children, obey your parents in the Lord, for this is right. <sup class=\"v\">2<\/sup> “Honor your father and mother,” which is the first commandment with a promise: <sup class=\"v\">3<\/sup> “that it may be well with you, and you may live long on the earth.”"},{"type":"img","src":"img/eph06-v04.jpg","w":1100,"h":751,"alt":"A father helping his son learn to ride a bicycle"},{"type":"p","html":"<sup class=\"v\">4<\/sup> You fathers, don’t provoke your children to wrath, but nurture them in the discipline and instruction of the Lord."},{"type":"q","id":"6.1","field":"q50","text":"<b>Action:<\/b> “Honor your father and mother” (v. 2). What does honoring your parents look like at your stage of life? What is one way you can honor them, or their memory, this week?"},{"type":"q","id":"6.2","field":"q51","text":"<b>Heart:<\/b> Consider the image of the father and child. “You fathers, don’t provoke your children to wrath, but nurture them in the discipline and instruction of the Lord” (v. 4). Who has nurtured you in faith?"},{"type":"h2","text":"Servants and Masters"},{"type":"p","html":"<sup class=\"v\">5<\/sup> Servants, be obedient to those who according to the flesh are your masters, with fear and trembling, in singleness of your heart, as to Christ, <sup class=\"v\">6<\/sup> not in the way of service only when eyes are on you, as men pleasers, but as servants of Christ, doing the will of God from the heart, <sup class=\"v\">7<\/sup> with good will doing service as to the Lord, and not to men, <sup class=\"v\">8<\/sup> knowing that whatever good thing each one does, he will receive the same good again from the Lord, whether he is bound or free."},{"type":"p","html":"<sup class=\"v\">9<\/sup> You masters, do the same things to them, and give up threatening, knowing that he who is both their Master and yours is in heaven, and there is no partiality with him."},{"type":"q","id":"6.3","field":"q52","text":"<b>Action:<\/b> Paul says to work “as servants of Christ, doing the will of God from the heart” (v. 6). How would your daily work change if you did it for the Lord? What will you do differently this week?"},{"type":"h2","text":"The Armor of God"},{"type":"p","html":"<sup class=\"v\">10<\/sup> Finally, be strong in the Lord, and in the strength of his might. <sup class=\"v\">11<\/sup> Put on the whole armor of God, that you may be able to stand against the wiles of the devil. <sup class=\"v\">12<\/sup> For our wrestling is not against flesh and blood, but against the principalities, against the powers, against the world’s rulers of the darkness of this age, and against the spiritual forces of wickedness in the heavenly places. <sup class=\"v\">13<\/sup> Therefore put on the whole armor of God, that you may be able to withstand in the evil day, and having done all, to stand. <sup class=\"v\">14<\/sup> Stand therefore, having the utility belt of truth buckled around your waist, and having put on the breastplate of righteousness, <sup class=\"v\">15<\/sup> and having fitted your feet with the preparation of the Good News of peace,"},{"type":"q","id":"6.4","field":"q53","text":"<b>Heart:<\/b> Look at the image that opens this chapter. “Finally, be strong in the Lord, and in the strength of his might. Put on the whole armor of God” (v. 10-11). Where do you need God’s strength right now?"},{"type":"q","id":"6.5","field":"q54","text":"<b>Head:<\/b> “For our wrestling is not against flesh and blood” (v. 12). Who is our real enemy? How does this change the way you see people who oppose you?"},{"type":"img","src":"img/eph06-v16.jpg","w":1100,"h":730,"alt":"An old helmet and round shield"},{"type":"p","html":"<sup class=\"v\">16<\/sup> above all, taking up the shield of faith, with which you will be able to quench all the fiery darts of the evil one. <sup class=\"v\">17<\/sup> And take the helmet of salvation, and the sword of the Spirit, which is the word of God;"},{"type":"img","src":"img/eph06-v18.jpg","w":1100,"h":733,"alt":"Two girls praying together"},{"type":"p","html":"<sup class=\"v\">18<\/sup> with all prayer and requests, praying at all times in the Spirit, and being watchful to this end in all perseverance and requests for all the saints: <sup class=\"v\">19<\/sup> on my behalf, that utterance may be given to me in opening my mouth, to make known with boldness the mystery of the Good News, <sup class=\"v\">20<\/sup> for which I am an ambassador in chains; that in it I may speak boldly, as I ought to speak."},{"type":"q","id":"6.6","field":"q55","text":"<b>Head:<\/b> Consider the image of the shield. “Above all, taking up the shield of faith, with which you will be able to quench all the fiery darts of the evil one” (v. 16). What “fiery darts” do believers face? How does faith protect us?"},{"type":"q","id":"6.7","field":"q56","text":"<b>Heart:<\/b> Paul names the belt of truth, the breastplate of righteousness, shoes of the Good News of peace, the helmet of salvation, and “the sword of the Spirit, which is the word of God” (v. 14-17). Which piece of armor do you most need today?"},{"type":"q","id":"6.8","field":"q57","text":"<b>Action:<\/b> Look at the image of people praying. Paul asks for prayer “at all times in the Spirit” and “for all the saints” (v. 18). Whom will you pray with or for this week?"},{"type":"h2","text":"Final Greetings"},{"type":"p","html":"<sup class=\"v\">21<\/sup> But that you also may know my affairs, how I am doing, Tychicus, the beloved brother and faithful servant in the Lord, will make known to you all things. <sup class=\"v\">22<\/sup> I have sent him to you for this very purpose, that you may know our state and that he may comfort your hearts."},{"type":"p","html":"<sup class=\"v\">23<\/sup> Peace be to the brothers, and love with faith, from God the Father and the Lord Jesus Christ. <sup class=\"v\">24<\/sup> Grace be with all those who love our Lord Jesus Christ with incorruptible love. Amen."},{"type":"q","id":"6.9","field":"q58","text":"<b>Heart:<\/b> “Grace be with all those who love our Lord Jesus Christ with incorruptible love” (v. 24). As you look back over the images in Ephesians, which one will stay with you? Why?"}],"prayer":"Father in heaven, you give your people your strength and your armor (6:10–11). Give me wisdom as I read, and help me stand firm."}],"discussion":{"intro":"Linking LIFE and SCRIPTURE using IMAGES is best done by asking questions. Visual Ephesians provides many such questions within the chapters. Below are ten types of image-based questions. These types and examples can help you craft your own questions as you lead group discussions and reflect personally on a passage.","types":[["Image to Story",null,["What story do you see in this image?","If an image is worth a thousand words, what words would you put with this image?"]],["Response to Image",null,["How do you respond to this image?","What emotions or feelings surface in you as you look at the picture?","How might these emotions link to your life story?"]],["Imaginations","a mental image, without looking at a picture",["As you consider the Bible story, how would you imagine it playing out?","How might you imagine yourself in that story?"]],["Link Image to Person",null,["If you put yourself in this picture, where would you be?","What would you be feeling? Thinking? Doing? Saying?","How might this image connect with your longings as a human being? (Consider longings such as: belong, intimacy, protect, provide, build, order, nurture, change, justice, mercy, explore, know, create, transcend.)","What message does this image convey? How might the image appeal to your decisions in life (choice of friends, career, purchases)?"]],["Link Image to Concept",null,["As you look at this image, how might it connect with the concept of grace, mercy, identity or power?","Consider these deep metaphors: balance, transformation, journey, container, connection, resource, control. (Gerald and Lindsay Zaltman, 2008). Which metaphor best relates to this image? Explain."]],["Link Image to Attractions, Aversions and Decisions",null,["Are you attracted to this image? If so, why? How do you usually manage your attractions?","Do you dislike this image? If so, why? How do you usually manage your aversions?","How might this image influence the way you make decisions?"]],["Link Image to God",null,["Where would you imagine God in this picture?","What is he doing? Thinking? Feeling? Saying? Explain why."]],["Link Image to Bible",null,["How do you see this image connecting with this passage?","What image might better connect with this passage for you?"]],["Link Image to Culture",null,["Our culture surrounds us with images. Which images in the past week relate to this passage? How did you respond to them?","What is the message of that image from the culture?","Does that cultural message align with the message of the Bible? Explain."]],["Link Image to Transformation",null,["As you reflect on this image and the passage, what surfaces in your heart? Where are you open to change, or closed to change?","How do this image and passage shape your view of God and his purposes? Is your heart aligned with God’s purposes?","How might this image encourage you in your daily walk with God?"]]]},"credits":[{"where":"Cover","desc":"The ruins of the Library of Celsus at Ephesus","page":"https://pixabay.com/photos/celsus-library-6362296/","user":""},{"where":"Welcome page","desc":"An old handwritten letter","page":"https://pixabay.com/photos/old-paper-1347332/","user":""},{"where":"Welcome page","desc":"A single candle burning in the dark","page":"https://pixabay.com/photos/candle-5181374/","user":""},{"where":"Welcome page","desc":"A lone tree in a field at sunrise","page":"https://pixabay.com/photos/sunset-6303966/","user":""},{"where":"Ephesians 1, opening photo","desc":"Sun rays bursting through the clouds","page":"https://pixabay.com/photos/clouds-7465918/","user":""},{"where":"Ephesians 1, Every Spiritual Blessing in Christ","desc":"A small child lifted high into the sky","page":"https://pixabay.com/photos/kid-5141327/","user":""},{"where":"Ephesians 1, Every Spiritual Blessing in Christ","desc":"A red wax seal with its brass stamp","page":"https://pixabay.com/photos/seal-1463911/","user":""},{"where":"Ephesians 1, Paul’s Prayer for Wisdom","desc":"A close-up of an eye","page":"https://pixabay.com/photos/eye-6186141/","user":""},{"where":"Ephesians 2, opening photo","desc":"A green shoot growing from a cut tree stump","page":"https://pixabay.com/photos/grow-781769/","user":""},{"where":"Ephesians 2, Made Alive in Christ","desc":"Hands giving a wrapped gift","page":"https://pixabay.com/photos/christmas-background-4669449/","user":""},{"where":"Ephesians 2, One in Christ","desc":"Light shining through a hole in a section of the Berlin Wall","page":"https://pixabay.com/photos/berlin-1816944/","user":""},{"where":"Ephesians 2, God’s Holy Temple","desc":"The corner of an old stone wall","page":"https://pixabay.com/photos/wall-4648844/","user":""},{"where":"Ephesians 3, opening photo","desc":"A heavy rusty chain","page":"https://pixabay.com/photos/chain-566778/","user":""},{"where":"Ephesians 3, The Mystery Made Known","desc":"A gold nugget","page":"https://pixabay.com/photos/gold-nugget-2269847/","user":""},{"where":"Ephesians 3, Paul’s Prayer for Strength","desc":"Great tree roots spreading over the ground","page":"https://pixabay.com/photos/roots-4916080/","user":""},{"where":"Ephesians 3, Paul’s Prayer for Strength","desc":"The open sea stretching to the horizon","page":"https://pixabay.com/photos/bora-bora-685303/","user":""},{"where":"Ephesians 4, opening photo","desc":"A rowing team pulling together","page":"https://pixabay.com/photos/boat-7439637/","user":""},{"where":"Ephesians 4, Gifts to Build Up the Body","desc":"A small boat tossed on a stormy sea","page":"https://pixabay.com/photos/ship-6248244/","user":""},{"where":"Ephesians 4, The Old Life and the New","desc":"Butterflies emerging from their chrysalises","page":"https://pixabay.com/photos/butterfly-4445767/","user":""},{"where":"Ephesians 4, Living as New People","desc":"A lone tree on a hill at sunset","page":"https://pixabay.com/photos/sky-5961642/","user":""},{"where":"Ephesians 5, opening photo","desc":"A father and son walking together down a path","page":"https://pixabay.com/photos/family-810297/","user":""},{"where":"Ephesians 5, Children of Light","desc":"Light coming through a window into a dark room","page":"https://pixabay.com/photos/window-1533513/","user":""},{"where":"Ephesians 5, Living Wisely","desc":"An hourglass with red sand","page":"https://pixabay.com/photos/hourglass-1875812/","user":""},{"where":"Ephesians 5, Husbands and Wives","desc":"An older woman’s hands with her wedding ring","page":"https://pixabay.com/photos/hand-3666974/","user":""},{"where":"Ephesians 6, opening photo","desc":"A suit of armor","page":"https://pixabay.com/photos/armor-2144638/","user":""},{"where":"Ephesians 6, Children and Parents","desc":"A father helping his son learn to ride a bicycle","page":"https://pixabay.com/photos/child-558798/","user":""},{"where":"Ephesians 6, The Armor of God","desc":"An old helmet and round shield","page":"https://pixabay.com/photos/helmet-4222126/","user":""},{"where":"Ephesians 6, The Armor of God","desc":"Two girls praying together","page":"https://pixabay.com/photos/girls-6477219/","user":""}],"master":{"welcome":"Master Questions. Three questions go with you through the whole book. You will find them again at the end of every chapter, with a box for your response, and the Summary after Ephesians 6 reviews them for the whole book. Responses and highlights are kept on this device only.","after":2,"chapter":"Step back and look at Ephesians {n} as a whole.","items":[["head","HEAD","What was the historical and cultural context of the original readers? What did this passage mean to them? (Context can be hard to know for sure, but it is important and helpful to consider.)"],["heart","HEART","What does this passage reveal about who God is? How does my heart respond to who He is? Is my heart open to Him as He reveals Himself? Am I judging God?"],["action","ACTION","What actions is God impressing on me to take? What should I carry with me into the future from this book?"]]},"summary":{"img":null,"intro":"You have read all 6 chapters of Ephesians. This Summary looks back over the whole book through the three Master Questions. Read each review, then write your own response in the boxes at the end.","respond":"Now answer the Master Questions for the whole book of Ephesians.","parts":[["head","Here is what we can say about the people who first heard Ephesians.",[["A great city","Ephesus was a busy port and one of the largest cities of the Roman province of Asia, in what is now western Turkey (1:1)."],["Gentiles brought near","Many of the believers were Gentiles who had once been “far off” (2:13), “having no hope and without God in the world” (2:12)."],["A city of idols and magic","Ephesus was famous for its temple to the goddess Artemis and for magic, so new believers had left old ways behind (4:17–24; Acts 19:18–19)."],["Paul in chains","Paul wrote as “the prisoner in the Lord” (4:1)."],["What the letter meant to them","God had blessed them in Christ, made Jews and Gentiles one family, and called them to live in love and stand firm against evil (1:3; 2:14; 6:10–11)."]],"Knowing their world helps you hear Ephesians as they did. Then ask what God is saying to you through it."],["heart","“But God, being rich in mercy, for his great love with which he loved us” (2:4). Here is what Ephesians shows about who God is.",[["He blesses us in Christ","“who has blessed us with every spiritual blessing in the heavenly places in Christ” (1:3)."],["He chose us","“he chose us in him before the foundation of the world” (1:4)."],["He forgives","“the forgiveness of our trespasses, according to the riches of his grace” (1:7)."],["He saves by grace","“for by grace you have been saved through faith” (2:8)."],["He brings us near","“you who once were far off are made near in the blood of Christ” (2:13)."],["He makes peace","“For he is our peace, who made both one” (2:14)."],["His love is beyond knowing","“Christ’s love which surpasses knowledge” (3:19)."],["He does more than we ask","“him who is able to do exceedingly abundantly above all that we ask or think” (3:20)."]],"Am I judging God? Ephesians says that we “were by nature children of wrath” (2:3), and that God chose his people before the world began (1:4). These parts can be hard to accept. How does your heart respond to who God is? Is your heart open to him, or are you judging him?"],["action","Ephesians calls God’s people to walk worthily of their calling. Here are steps the letter impresses on its readers.",[["Walk worthily","“walk worthily of the calling with which you were called” (4:1)."],["Keep unity","“being eager to keep the unity of the Spirit in the bond of peace” (4:3)."],["Speak the truth in love","“speaking truth in love” (4:15)."],["Forgive","“forgiving each other, just as God also in Christ forgave you” (4:32)."],["Imitate God","“Be therefore imitators of God, as beloved children” (5:1)."],["Walk in love","“Walk in love, even as Christ also loved us” (5:2)."],["Be filled with the Spirit","“be filled with the Spirit” (5:18)."],["Stand firm","“Put on the whole armor of God” (6:11)."]],"Carry this with you: “for by grace you have been saved through faith” (2:8)."]]},"deeper":{"img":null,"intro":"Going Deeper is a short study guide to the whole letter to the Ephesians. Use it after you finish reading, or alongside it, to see the big picture: who wrote it and when, the world of the church in Ephesus, how the letter is built, the themes and emotions that run through it, and free websites for further study.","sections":[["overview","Author and book overview"],["history","Historical and cultural insights"],["chart","Chart of the book"],["themes","Major themes and emotions"],["resources","Free resources online"]],"overviewLead":"Ephesians is a letter Paul wrote from prison to believers in Ephesus. The first half celebrates what God has done in Christ: he has blessed, chosen, forgiven and saved his people by grace, and made Jews and Gentiles one body. The second half shows how to live as that new people, in unity, love and the strength of the Lord.","overview":[["Author","Paul, “an apostle of Christ Jesus through the will of God” (1:1), writing as a prisoner (3:1; 4:1)."],["Date","About A.D. 60–62, probably during Paul’s imprisonment in Rome (Acts 28:30)."],["Place","Ephesus, a leading city of the Roman province of Asia, in what is now western Turkey. The letter may also have been passed on to nearby churches."],["First hearers","Believers in Ephesus, many of them Gentiles, where Paul had taught for more than two years (2:11; Acts 19:10)."],["Purpose","To help believers grasp the riches they have in Christ, to show that Jews and Gentiles are one in him, and to call them to live in unity, love and holiness (1:18; 2:14; 4:1–3)."],["Key verses","1:3; 1:7; 2:8–10; 2:14; 3:20–21; 4:1–3; 4:32; 6:10–11."],["How the book is built","Chapters 1–3: what God has done for us in Christ. Chapters 4–6: how to live as God’s people, in the church, at home and in the battle against evil."],["Ephesians and Jesus","Christ is the head of the church (1:22), our peace who broke down the wall between Jews and Gentiles (2:14), and the one who loved the church and gave himself up for it (5:25)."]],"history":[["Ephesus","Ephesus was a wealthy port with a great theater and busy markets, a crossroads for travelers from all over the Roman world."],["The temple of Artemis","The city’s temple to the goddess Artemis was one of the wonders of the ancient world. When many turned to Christ, the silversmiths who made shrines started a riot (Acts 19:23–41)."],["Magic books burned","Many new believers in Ephesus burned their books of magic in public (Acts 19:18–19)."],["The dividing wall","In the temple in Jerusalem, a low wall with warning signs kept Gentiles out of the inner courts. Paul says Christ “broke down the middle wall of separation” (2:14)."],["Households","Roman households included husbands and wives, children and slaves. Paul tells each how to live in a way that honors Christ (5:21–6:9)."],["Roman armor","Paul, guarded by Roman soldiers, used a soldier’s armor as a picture of the protection God gives (6:13–17)."],["Tychicus","Tychicus carried the letter and brought news of Paul (6:21–22)."]],"chart":[["Every spiritual blessing","1:1–14",1,14,"God chose, forgave and sealed his people in Christ.","1:3","“every spiritual blessing”"],["Eyes of the heart","1:15–23",1,9,"Paul prays that they will know God’s hope, riches and power.","1:18","“the eyes of your hearts enlightened”"],["Saved by grace","2:1–10",2,10,"Dead in sin, made alive with Christ.","2:8","“by grace you have been saved through faith”"],["One new people","2:11–3:13",2,25,"Jews and Gentiles are one body in Christ.","2:14","“For he is our peace”"],["Rooted in love","3:14–21",3,8,"Paul prays that they will know Christ’s love.","3:19","“Christ’s love which surpasses knowledge”"],["Walk worthily","4:1–5:20",4,52,"Unity, new life, love and light.","4:1","“walk worthily of the calling”"],["Homes in Christ","5:21–6:9",5,22,"Husbands and wives, children and parents, slaves and masters.","5:25","“even as Christ also loved the assembly”"],["The armor of God","6:10–24",6,15,"Be strong in the Lord and stand firm in prayer.","6:11","“Put on the whole armor of God”"]],"chartLead":"The whole book of Ephesians, drawn to scale by verses. Tap a color to open that part of the book.","chartLabel":"Chart of the book of Ephesians","ticks":[["Ephesians 1",0],["2",21.94],["3",35.81],["4",52.9],["5",73.87],["6",100]],"refHead":"Passage","refWord":"Ephesians","roundsTitle":"The armor of God","roundsHead":["Armor","Stands for","How it helps","Key words"],"roundsEmph":[],"rounds":[["Belt","Truth","Holds everything together","“the utility belt of truth” (6:14)"],["Breastplate","Righteousness","Guards the heart","“the breastplate of righteousness” (6:14)"],["Shoes","The Good News of peace","Ready to go and stand","“the preparation of the Good News of peace” (6:15)"],["Shield","Faith","Stops the enemy’s attacks","“the shield of faith” (6:16)"],["Helmet","Salvation","Protects the mind","“the helmet of salvation” (6:17)"],["Sword","The word of God","The Spirit’s weapon","“the sword of the Spirit, which is the word of God” (6:17)"]],"roundsNote":"Paul ends the list with prayer. The armor is worn by people who keep “praying at all times in the Spirit” (6:18).","themes":[["Blessed in Christ","“every spiritual blessing in the heavenly places in Christ” (1:3)."],["Grace","“for by grace you have been saved through faith” (2:8)."],["One body","“For he is our peace, who made both one” (2:14)."],["Love","“to know Christ’s love which surpasses knowledge” (3:19)."],["Unity","“the unity of the Spirit in the bond of peace” (4:3)."],["New life","“put on the new man” (4:24)."],["Light","“Walk as children of light” (5:8)."],["Spiritual battle","“Put on the whole armor of God” (6:11)."]],"emotionsTitle":"Emotions: praise, thanksgiving, love and courage","emotionsLead":"Ephesians overflows with praise and thanksgiving. It also speaks of hopelessness without Christ, of anger and bitterness to be put away, of tender love, and of courage to stand and speak boldly. Follow these feelings through the letter, and let them help you bring your own feelings to God.","emotions":[["Praise","1:3"],["Thanksgiving","1:16"],["Hope","1:18"],["Hopelessness","2:12"],["Peace","2:14"],["Boldness","3:12"],["Love","3:19"],["Anger","4:26"],["Grieving the Spirit","4:30"],["Bitterness","4:31"],["Kindness","4:32"],["Joyful song","5:19"],["Courage","6:20"]],"resourcesLead":"These free websites can help you study Ephesians further. They are independent of Visual Ephesians, and you need an internet connection to open them.","resources":[["Blue Letter Bible: Ephesians with Greek word study","https://www.blueletterbible.org/kjv/eph/1/1/ss1/","Read Ephesians with Strong’s numbers linked to Greek definitions, plus cross-references and commentaries for every verse."],["Blue Letter Bible: Introduction to Ephesians","https://www.blueletterbible.org/esv-study-bible/new-testament/introductions/introduction-to-ephesians.cfm","The ESV Global Study Bible’s introduction, with author, date, themes and an outline of the letter."],["Matthew Henry’s Commentary on Ephesians","https://www.biblegateway.com/resources/matthew-henry/Ephesians","A classic devotional commentary from the early 1700s, chapter by chapter."],["Enduring Word Commentary on Ephesians","https://enduringword.com/bible-commentary/ephesians-1/","David Guzik’s verse-by-verse commentary, with video and audio teaching."],["BibleProject: Ephesians","https://bibleproject.com/explore/video/ephesians/","A short animated overview of the letter to the Ephesians and its flow of thought."]]},"stats":{"questions":58,"photos":24,"chapters":6}}</script>
+<script>
+(function () {
+  "use strict";
+  var BOOK = JSON.parse(document.getElementById("book-data").textContent);
+  var CH = BOOK.chapters;
+  var main = document.getElementById("main");
+
+  /* ---------- storage (one browser only) ---------- */
+  var KEY = "visual-ephesians.responses.v1";
+  var OLD_KEYS = [];
+  var PREF = "visual-ephesians.prefs.v1";
+  var IN_FRAME = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
+  var STANDALONE = window.navigator.standalone === true || (!!window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+  var IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (STANDALONE) document.documentElement.classList.add("standalone");
+  var SHARE_ICON = '<svg width="16" height="16" viewBox="0 0 16 16" aria-label="Share"><path d="M8 1.5v8M5 4.5l3-3 3 3M4.5 7H3.5v7h9V7h-1" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var store = null;
+  try { var t = "__vl"; window.localStorage.setItem(t, "1"); window.localStorage.removeItem(t); store = window.localStorage; } catch (e) { store = null; }
+  function readJSON(k) { if (!store) return {}; try { return JSON.parse(store.getItem(k) || "{}") || {}; } catch (e) { return {}; } }
+  function writeJSON(k, v) { if (!store) return false; try { store.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  if (store) OLD_KEYS.forEach(function (k) { try { store.removeItem(k); } catch (e) {} });
+  var responses = readJSON(KEY);
+  var prefs = readJSON(PREF);
+
+  /* ---------- indexes ---------- */
+  var QUESTIONS = [];
+  CH.forEach(function (c) {
+    c.sections = [];
+    c.questions = [];
+    c.blocks.forEach(function (b, i) {
+      b.domId = "c" + c.num + "-b" + i;
+      if (b.type === "h2") c.sections.push({ text: b.text, id: b.domId });
+      if (b.type === "q") { var q = { ch: c.num, id: b.id, field: b.field, text: b.text, domId: b.domId }; c.questions.push(q); QUESTIONS.push(q); }
+    });
+  });
+  var MQ = BOOK.master.items;
+  var MQFIELDS = [];
+  CH.forEach(function (c) {
+    c.mq = MQ.map(function (m) { var f = { ch: c.num, key: m[0], label: m[1], text: m[2], field: "mq" + c.num + "-" + m[0], domId: "c" + c.num + "-mq-" + m[0] }; MQFIELDS.push(f); return f; });
+  });
+  var SUMQ = MQ.map(function (m) { var f = { ch: "summary", key: m[0], label: m[1], text: m[2], field: "mqs-" + m[0], domId: "sum-" + m[0] }; MQFIELDS.push(f); return f; });
+  function answered(field) { return !!(responses[field] && responses[field].trim()); }
+  function mqAnswered() { return MQFIELDS.filter(function (q) { return answered(q.field); }).length; }
+  function answeredIn(c) { return c.questions.filter(function (q) { return answered(q.field); }).length; }
+  function totalAnswered() { return QUESTIONS.filter(function (q) { return answered(q.field); }).length; }
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function strip(h) { return String(h).replace(/<sup class="v">(\d+)<\/sup>/g, "$1").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">"); }
+  function img(src, w, h, alt, cls, eager) {
+    return '<img src="' + esc(src) + '" width="' + w + '" height="' + h + '" alt="' + esc(alt || "") + '"' +
+      (cls ? ' class="' + cls + '"' : "") + (eager ? "" : ' loading="lazy" decoding="async"') + ">";
+  }
+
+  /* ---------- chrome ---------- */
+  var chapgrid = document.getElementById("chapgrid");
+  var chapmenu = document.getElementById("chapmenu");
+  ["nav-deeper", "nav-summary"].forEach(function (id) { document.getElementById(id).addEventListener("click", function () { chapmenu.open = false; }); });
+  function renderChapGrid(current) {
+    chapgrid.innerHTML = CH.map(function (c) {
+      var a = answeredIn(c);
+      return '<a href="#eph-' + c.num + '"' + (current === c.num ? ' aria-current="page"' : "") + (a ? ' class="done"' : "") +
+        ' title="Ephesians ' + c.num + (a ? " · " + a + " answered" : "") + '">' + c.num + "</a>";
+    }).join("");
+  }
+  function updateCount() { document.getElementById("resp-count").textContent = totalAnswered() + mqAnswered(); }
+  document.addEventListener("click", function (e) {
+    if (chapmenu.open && !chapmenu.contains(e.target)) chapmenu.open = false;
+  });
+  chapgrid.addEventListener("click", function () { chapmenu.open = false; });
+
+  /* ---------- search ---------- */
+  var SEARCH = [];
+  CH.forEach(function (c) {
+    var section = "";
+    c.blocks.forEach(function (b) {
+      if (b.type === "h2") { section = b.text; SEARCH.push({ ch: c.num, domId: b.domId, kind: "Heading", text: strip(b.text), section: section }); }
+      else if (b.type === "p") SEARCH.push({ ch: c.num, domId: b.domId, kind: "Text", text: strip(b.html), section: section });
+      else if (b.type === "poem") SEARCH.push({ ch: c.num, domId: b.domId, kind: "Text", text: strip(b.lines.join(" ")), section: section });
+      else if (b.type === "q") SEARCH.push({ ch: c.num, domId: b.domId, kind: "Question " + b.id, text: strip(b.text), section: section });
+    });
+  });
+  SEARCH.forEach(function (s) { s.lower = s.text.toLowerCase(); });
+  var searchBtn = document.getElementById("search-btn");
+  var searchbar = document.getElementById("searchbar");
+  var searchInput = document.getElementById("search-input");
+  var resultsEl = document.getElementById("results");
+  var noteEl = document.getElementById("results-note");
+  searchBtn.addEventListener("click", function () {
+    var open = searchbar.hidden;
+    searchbar.hidden = !open;
+    searchBtn.setAttribute("aria-expanded", String(open));
+    if (open) searchInput.focus();
+  });
+  function snippet(text, q) {
+    var i = text.toLowerCase().indexOf(q);
+    var start = Math.max(0, i - 70), end = Math.min(text.length, i + q.length + 110);
+    var s = (start > 0 ? "…" : "") + esc(text.slice(start, i)) + "<b>" + esc(text.slice(i, i + q.length)) + "</b>" + esc(text.slice(i + q.length, end)) + (end < text.length ? "…" : "");
+    return s;
+  }
+  var searchTimer;
+  searchInput.addEventListener("input", function () {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(runSearch, 120);
+  });
+  searchInput.addEventListener("keydown", function (e) { if (e.key === "Escape") { searchbar.hidden = true; searchBtn.setAttribute("aria-expanded", "false"); searchBtn.focus(); } });
+  function runSearch() {
+    var q = searchInput.value.trim().toLowerCase();
+    if (q.length < 2) { resultsEl.innerHTML = ""; noteEl.textContent = q ? "Type at least two letters." : ""; return; }
+    var hits = SEARCH.filter(function (s) { return s.lower.indexOf(q) !== -1; });
+    var shown = hits.slice(0, 60);
+    resultsEl.innerHTML = shown.map(function (h, i) {
+      return '<li><button type="button" data-i="' + i + '"><span class="ref">Ephesians ' + h.ch + " · " + esc(h.kind) + (h.section && h.kind !== "Heading" ? " · " + esc(h.section) : "") + "</span>" + snippet(h.text, q) + "</button></li>";
+    }).join("");
+    noteEl.textContent = hits.length ? (hits.length > shown.length ? "Showing the first " + shown.length + " of " + hits.length + " matches." : hits.length + (hits.length === 1 ? " match." : " matches.")) : "No matches in Ephesians or the questions.";
+    resultsEl.onclick = function (e) {
+      var b = e.target.closest("button[data-i]"); if (!b) return;
+      var h = shown[+b.getAttribute("data-i")];
+      searchbar.hidden = true; searchBtn.setAttribute("aria-expanded", "false");
+      goTo(h.ch, h.domId);
+    };
+  }
+
+  /* ---------- navigation ---------- */
+  var pendingTarget = null;
+  function goTo(ch, domId) {
+    pendingTarget = domId;
+    var want = ch === "summary" ? "#summary" : "#eph-" + ch;
+    if (location.hash === want) { scrollToTarget(); } else { location.hash = want; }
+  }
+  function scrollToTarget() {
+    if (!pendingTarget) return;
+    var el = document.getElementById(pendingTarget);
+    pendingTarget = null;
+    if (!el) return;
+    el.scrollIntoView({ block: "start" });
+    var ta = el.querySelector && el.querySelector("textarea");
+    if (ta) ta.focus({ preventScroll: true });
+    try {
+      var soft = getComputedStyle(document.documentElement).getPropertyValue("--teal-soft").trim();
+      if (el.animate && soft && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) el.animate([{ backgroundColor: soft }, { backgroundColor: "transparent" }], { duration: 1600 });
+    } catch (e) {}
+  }
+
+  function setNav(view) {
+    document.getElementById("nav-discussion").toggleAttribute("aria-current", false);
+    document.getElementById("nav-responses").toggleAttribute("aria-current", false);
+    if (view === "discussion") document.getElementById("nav-discussion").setAttribute("aria-current", "page");
+    if (view === "responses") document.getElementById("nav-responses").setAttribute("aria-current", "page");
+    ["deeper", "summary"].forEach(function (v) { var el = document.getElementById("nav-" + v); if (view === v) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current"); });
+  }
+
+  var visits = 0, currentChapter = 0, resume = false;
+  var backBtn = document.getElementById("back-btn");
+  backBtn.addEventListener("click", function () {
+    if (visits > 1) { visits -= 2; history.back(); } else { location.hash = "#home"; }
+  });
+  function route() {
+    var h = location.hash.replace(/^#/, "");
+    var m = /^eph-(\d+)$/.exec(h);
+    visits++;
+    chapmenu.open = false;
+    hideBar();
+    currentChapter = 0;
+    backBtn.hidden = !(h && h !== "home");
+    if (m && +m[1] >= 1 && +m[1] <= CH.length) { currentChapter = +m[1]; renderChapter(+m[1]); setNav("chapter"); }
+    else if (h === "credits") { renderCredits(); setNav("credits"); renderChapGrid(0); document.title = "Photo credits · Visual Ephesians"; }
+    else if (h === "install") { renderInstall(); setNav("install"); renderChapGrid(0); document.title = "Install · Visual Ephesians"; }
+    else if (h === "responses") { renderResponses(); setNav("responses"); renderChapGrid(0); document.title = "My responses · Visual Ephesians"; }
+    else if (h === "summary") { renderSummary(); setNav("summary"); renderChapGrid(0); document.title = "Summary · Visual Ephesians"; }
+    else if (h === "deeper" || h === "deeper-resources") { if (h === "deeper-resources") pendingTarget = "dg-resources"; renderDeeper(); setNav("deeper"); renderChapGrid(0); document.title = "Going Deeper · Visual Ephesians"; }
+    else if (h === "discussion") { renderDiscussion(); setNav("discussion"); renderChapGrid(0); document.title = "Group discussion guide · Visual Ephesians"; }
+    else { renderHome(); setNav("home"); renderChapGrid(0); document.title = "Visual Ephesians"; }
+    updateCount();
+    if (pendingTarget) { requestAnimationFrame(scrollToTarget); }
+    else if (resume && currentChapter && prefs.pos && prefs.pos.ch === currentChapter) { window.scrollTo(0, prefs.pos.y); }
+    else { window.scrollTo(0, 0); }
+    resume = false;
+  }
+  // remember the reading position so "Continue" returns to the same place
+  var posTimer;
+  window.addEventListener("scroll", function () {
+    if (!currentChapter) return;
+    clearTimeout(posTimer);
+    posTimer = setTimeout(function () {
+      if (!currentChapter) return;
+      prefs.pos = { ch: currentChapter, y: Math.round(window.scrollY) };
+      writeJSON(PREF, prefs);
+    }, 400);
+  }, { passive: true });
+  window.addEventListener("hashchange", route);
+
+  /* ---------- home ---------- */
+  function renderHome() {
+    var s = BOOK.stats;
+    var last = prefs.lastChapter;
+    var done = totalAnswered();
+    var cards = CH.map(function (c) {
+      var a = answeredIn(c);
+      var secs = c.sections.slice(0, 3).map(function (x) { return "<li>" + x.text + "</li>"; }).join("");
+      var more = c.sections.length > 3 ? '<li>+ ' + (c.sections.length - 3) + " more</li>" : "";
+      return '<a class="card" href="#eph-' + c.num + '">' +
+        '<div class="card-img">' + img(c.hero.src, c.hero.w, c.hero.h, "") + '<div class="card-num">EPHESIANS <b>' + c.num + "</b></div></div>" +
+        '<div class="card-body"><ul>' + secs + more + "</ul>" +
+        '<div class="card-meta"><span class="pill' + (a ? " on" : "") + '">' + (a ? a + " of " : "") + c.questions.length + " questions" + (a ? " answered" : "") + "</span></div></div></a>";
+    }).join("");
+    var showInstall = IS_IOS && !STANDALONE && !IN_FRAME && !prefs.hideInstall;
+    main.innerHTML =
+      '<div class="wrap">' +
+      (showInstall ? '<div class="install-card" id="install-card"><div><strong>Put Visual Ephesians on your Home Screen</strong><p>In Safari, tap Share ' + SHARE_ICON + ', then <b>Add to Home Screen</b>. It opens like an app and works without an internet connection. <a href="#install">More help</a></p></div><button type="button" id="install-dismiss">Not now</button></div>' : "") +
+      '<section class="cover">' +
+        img(BOOK.cover.src, BOOK.cover.w, BOOK.cover.h, BOOK.coverAlt, "cover-img", true) +
+        "<div>" +
+          '<p class="eyebrow">A visual journey through Ephesians</p>' +
+          "<h1>Visual Ephesians</h1>" +
+          '<p class="lede">Ephesians in the World English Bible, paired with photographs and questions that link life and Scripture.</p>' +
+          '<ul class="stats"><li><strong>' + s.chapters + "</strong>chapters</li><li><strong>" + s.photos + "</strong>photographs</li><li><strong>" + s.questions + "</strong>reflection questions</li></ul>" +
+          '<div class="actions">' +
+            (last && (last > 1 || (prefs.pos && prefs.pos.y > 400)) ? '<a class="btn" id="continue-btn" href="#eph-' + last + '">Continue with Ephesians ' + last + "</a>" + (last > 1 ? '<a class="btn ghost" href="#eph-1">Start at Ephesians 1</a>' : "") : '<a class="btn" href="#eph-1">Begin reading Ephesians 1</a>') +
+            '<a class="btn ghost" href="#discussion">Group discussion guide</a>' +
+          "</div>" +
+          '<p class="progress-line">' + (done ? "You have answered " + done + " of " + s.questions + " questions. Your responses stay on this device." : "Write your responses under each question as you read. They stay on this device.") + "</p>" +
+        "</div>" +
+      "</section>" +
+      '<section class="welcome" aria-labelledby="welcome-h">' +
+        '<div><h2 id="welcome-h">Welcome to Visual Ephesians</h2>' + BOOK.welcome.map(function (p, i) { return "<p>" + p.replace("Going Deeper", '<a href="#deeper">Going Deeper</a>').replace("The Summary", 'The <a href="#summary">Summary</a>') + "</p>" + (i === BOOK.master.after ? mqWelcome() : ""); }).join("") + "</div>" +
+        '<div class="strips">' + BOOK.strips.map(function (x) { return img(x.src, x.w, x.h, ""); }).join("") + "</div>" +
+      "</section>" +
+      '<section class="chapters" aria-labelledby="chapters-h">' +
+        '<div class="section-head"><h2 id="chapters-h">The chapters</h2><p>Each chapter opens with a photograph, then sets the text beside images and questions.</p></div>' +
+        '<div class="cards">' + cards + summaryCard() + deeperCard() + "</div>" +
+      "</section>" +
+      '<section class="feature">' +
+        '<a class="tile" href="#discussion"><h3>Ideas for group discussions</h3><p>Ten kinds of image-based questions to help you lead a group or craft your own.</p></a>' +
+        '<a class="tile" href="#responses"><h3>My responses</h3><p>Everything you have written, gathered by chapter. Copy it all in one step.</p></a>' +
+      "</section>" +
+      '<section class="about" aria-labelledby="about-h">' +
+        "<div>" +
+          '<h2 id="about-h">About Visual Ephesians</h2><h3>Scripture, photographs and credits</h3>' +
+          "<p>Visual Ephesians follows the pattern of each book within the Visual Bible Project: the full text of a book of the Bible set beside photographs and questions that link life and Scripture.</p>" +
+          '<p>Scripture is from the World English Bible (WEB), a public-domain modern English translation. Section headings and reflection questions were written for Visual Ephesians.</p>' +
+          '<p>Photographs are from <a href="https://pixabay.com">Pixabay</a>, used under the Pixabay Content License. <a href="#credits">See the photo credits</a>.</p>' +
+          '<p>Prepared by Ralph C. Ennis, <a href="https://www.ralphennis.com">www.ralphennis.com</a>, using artificial intelligence.</p>' +
+          '<div class="ai-note"><h3>AI Disclaimer</h3>' +
+          "<p>Artificial intelligence can increase efficiency and provide useful expertise, but it is not fully reliable. Do not trust it uncritically. Like a frog in slowly heating water, users can gradually accept AI outputs without noticing growing errors, dependence, deception or manipulation.</p>" +
+          "<p>When using AI with Biblical resources, be especially careful. AI can misinterpret Scripture or introduce subtle inaccuracies. Always check its results against the Bible itself and maintain your own discernment. AI is only a tool; responsibility for discerning truth remains with the user.</p>" +
+          '<p class="verse-quote">“But solid food is for those who are full grown, who by reason of use have their senses exercised to discern good and evil.” — Hebrews 5:14 (WEB)</p></div>' +
+        "</div>" +
+        '<div class="about-imgs">' + BOOK.strips.map(function (x) { return img(x.src, x.w, x.h, ""); }).join("") + "</div>" +
+      "</section>" +
+      "</div>";
+  }
+
+  /* ---------- master questions ---------- */
+  function mqBlock(f, kind) {
+    var tid = "r-" + f.field;
+    return '<section class="q mq-q" id="' + f.domId + '" aria-labelledby="' + tid + '-label">' +
+      '<p class="q-num" id="' + tid + '-label">' + kind + " · " + f.label + "</p>" +
+      '<p class="q-text"><b>' + f.label + ":</b> " + f.text + "</p>" +
+      '<label class="sr-only" for="' + tid + '">Your response to the ' + f.label.toLowerCase() + " Master Question</label>" +
+      '<textarea id="' + tid + '" data-field="' + f.field + '" placeholder="Write your response…" rows="4">' + esc(responses[f.field] || "") + "</textarea>" +
+      '<p class="q-status" aria-live="polite"></p></section>';
+  }
+  function mqWelcome() {
+    var mw = BOOK.master;
+    return '<div class="mq-box" id="master-questions"><h3>Master Questions</h3><p>' + mw.welcome.replace(/^Master Questions\. /, "").replace("the Summary", 'the <a href="#summary">Summary</a>') + "</p>" +
+      '<ul class="mq-list">' + MQ.map(function (m) { return "<li><b>" + m[1] + ":</b> " + m[2] + "</li>"; }).join("") + "</ul></div>";
+  }
+  function bindSave(onSaved) {
+    main.querySelectorAll(".q textarea").forEach(function (ta) {
+      autosize(ta);
+      var timer;
+      ta.addEventListener("input", function () {
+        autosize(ta);
+        var status = ta.parentNode.querySelector(".q-status");
+        status.textContent = "Saving…";
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          var v = ta.value;
+          if (v.trim()) responses[ta.getAttribute("data-field")] = v; else delete responses[ta.getAttribute("data-field")];
+          var ok = writeJSON(KEY, responses);
+          status.textContent = ok ? "Saved in this browser" : "Not saved: this browser blocks storage. Copy your text before leaving.";
+          if (onSaved) onSaved();
+          updateCount();
+        }, 450);
+      });
+    });
+  }
+
+  /* ---------- chapter ---------- */
+  var observer = null;
+  function renderChapter(n) {
+    var c = CH[n - 1];
+    prefs.lastChapter = n; writeJSON(PREF, prefs);
+    document.title = "Ephesians " + n + " · Visual Ephesians";
+    renderChapGrid(n);
+    var html = [];
+    c.blocks.forEach(function (b) {
+      if (b.type === "h2") html.push('<h2 id="' + b.domId + '">' + b.text + "</h2>");
+      else if (b.type === "p") html.push('<p id="' + b.domId + '">' + b.html + "</p>");
+      else if (b.type === "poem") html.push('<div class="poem" id="' + b.domId + '">' + b.lines.map(function (l) { return '<span class="l">' + l + "</span>"; }).join("") + "</div>");
+      else if (b.type === "img") html.push('<figure class="photo' + (b.h > b.w * 1.15 ? " portrait" : "") + '" id="' + b.domId + '">' + img(b.src, b.w, b.h, b.alt || "") + "</figure>");
+      else if (b.type === "q") {
+        var tid = "r-" + b.field;
+        html.push('<section class="q" id="' + b.domId + '" aria-labelledby="' + tid + '-label">' +
+          '<p class="q-num" id="' + tid + '-label">Reflect ' + esc(b.id) + "</p>" +
+          '<p class="q-text">' + b.text + "</p>" +
+          '<label class="sr-only" for="' + tid + '">Your response to question ' + esc(b.id) + "</label>" +
+          '<textarea id="' + tid + '" data-field="' + b.field + '" placeholder="Write your response…" rows="3">' + esc(responses[b.field] || "") + "</textarea>" +
+          '<p class="q-status" aria-live="polite"></p></section>');
+      }
+    });
+    html.push('<h2 class="mq" id="c' + n + '-mq">Master Questions</h2><p class="mq-lead">' + BOOK.master.chapter.replace("{n}", n) + "</p>" +
+      c.mq.map(function (f) { return mqBlock(f, "Master Question"); }).join(""));
+    var secList = c.sections.map(function (s) { return '<li><button type="button" data-target="' + s.id + '">' + s.text + "</button></li>"; }).join("") +
+      '<li><button type="button" data-target="c' + n + '-mq">Master Questions</button></li>';
+    var a = answeredIn(c);
+    var prev = n > 1 ? CH[n - 2] : null, next = n < CH.length ? CH[n] : null;
+    var pager = '<nav class="pager" aria-label="Chapters">' +
+      (prev ? '<a class="prev" href="#eph-' + prev.num + '"><small>← Previous</small><strong>Ephesians ' + prev.num + "</strong></a>" : "") +
+      (next ? '<a class="next" href="#eph-' + next.num + '"><small>Next →</small><strong>Ephesians ' + next.num + "</strong></a>" : '<a class="next" href="#summary"><small>You have finished Ephesians · Next →</small><strong>Summary</strong></a>') +
+      "</nav>";
+    main.innerHTML =
+      '<div class="wrap">' +
+      '<figure class="hero">' + img(c.hero.src, c.hero.w, c.hero.h, c.hero.alt || ("Opening photograph for Ephesians " + n), "", true) +
+        '<figcaption class="band"><span class="band-title"><span class="lk">EPHESIANS</span><span class="num">' + n + "</span></span>" +
+        '<span class="meta">' + c.sections.length + (c.sections.length === 1 ? " section" : " sections") + "<br>" + c.questions.length + " reflection questions</span></figcaption></figure>" +
+      '<div class="chapter-grid">' +
+        '<aside class="guide" aria-label="In this chapter">' +
+          "<h2>In Ephesians " + n + "</h2><ol id=\"guide-list\">" + secList + "</ol>" +
+          '<p class="tally" id="tally">' + a + " of " + c.questions.length + " questions answered</p>" +
+          (store ? "" : '<p class="tally">This browser is not saving responses. Copy them from My responses before you leave.</p>') +
+          "<h2>Highlights</h2><div class=\"hl-tools\"></div>" +
+          studyLinks(n, false) +
+        "</aside>" +
+        '<article class="reader" aria-label="Ephesians ' + n + '">' +
+          '<details class="guide-mobile"><summary>In Ephesians ' + n + " · " + c.sections.length + (c.sections.length === 1 ? " section" : " sections") + "</summary><ol>" + secList + '</ol><div class="hl-tools"></div>' + studyLinks(n, true) + '</details>' +
+          '<aside class="prayer" aria-label="Prayer before reading Ephesians ' + n + '"><p class="prayer-label">A prayer before reading</p><p class="prayer-text">' + c.prayer + "</p></aside>" +
+          html.join("") +
+          pager +
+        "</article>" +
+      "</div></div>";
+
+    main.querySelectorAll("button[data-target]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var el = document.getElementById(b.getAttribute("data-target"));
+        if (el) el.scrollIntoView({ block: "start" });
+        var d = main.querySelector(".guide-mobile"); if (d) d.open = false;
+      });
+    });
+    main.querySelectorAll(".q textarea").forEach(function (ta) {
+      autosize(ta);
+      var timer;
+      ta.addEventListener("input", function () {
+        autosize(ta);
+        var status = ta.parentNode.querySelector(".q-status");
+        status.textContent = "Saving…";
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          var v = ta.value;
+          if (v.trim()) responses[ta.getAttribute("data-field")] = v; else delete responses[ta.getAttribute("data-field")];
+          var ok = writeJSON(KEY, responses);
+          status.textContent = ok ? "Saved in this browser" : "Not saved: this browser blocks storage. Copy your text before leaving.";
+          document.getElementById("tally").textContent = answeredIn(c) + " of " + c.questions.length + " questions answered";
+          updateCount(); renderChapGrid(n);
+        }, 450);
+      });
+    });
+    // highlight current section in guide
+    if (observer) observer.disconnect();
+    if ("IntersectionObserver" in window) {
+      var buttons = main.querySelectorAll(".guide button[data-target]");
+      observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            buttons.forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-target") === en.target.id); });
+          }
+        });
+      }, { rootMargin: "-80px 0px -70% 0px" });
+      main.querySelectorAll(".reader h2").forEach(function (h) { observer.observe(h); });
+    }
+    applyHL();
+    maybeHlTip();
+  }
+  // links below Highlights: Blue Letter Bible (ESV) at verse 1 of this chapter, and Going Deeper's free resources
+  function studyLinks(n, mobile) {
+    var h = mobile ? "h3" : "h2";
+    return '<div class="study-links"><' + h + '>Study further</' + h + '><ul>' +
+      '<li><a href="https://www.blueletterbible.org/esv/eph/' + n + '/1/" target="_blank" rel="noopener">Ephesians ' + n + ':1 in the ESV<small>Blue Letter Bible ↗</small></a></li>' +
+      '<li><a href="#deeper-resources">Free resources online<small>Going Deeper</small></a></li>' +
+      "</ul></div>";
+  }
+  function autosize(ta) {
+    ta.style.height = "auto";
+    ta.style.height = Math.max(96, ta.scrollHeight + 2) + "px";
+  }
+
+  /* ---------- responses ---------- */
+  function responsesText() {
+    var lines = ["Visual Ephesians · My responses", ""];
+    CH.forEach(function (c) {
+      var qs = c.questions.filter(function (q) { return answered(q.field); });
+      var ms = c.mq.filter(function (f) { return answered(f.field); });
+      if (!qs.length && !ms.length) return;
+      lines.push("EPHESIANS " + c.num);
+      qs.forEach(function (q) {
+        lines.push(q.id + "  " + strip(q.text));
+        lines.push(responses[q.field].trim());
+        lines.push("");
+      });
+      ms.forEach(function (f) {
+        lines.push("Master Question · " + f.label + "  " + strip(f.text));
+        lines.push(responses[f.field].trim());
+        lines.push("");
+      });
+    });
+    var ss = SUMQ.filter(function (f) { return answered(f.field); });
+    if (ss.length) {
+      lines.push("SUMMARY");
+      ss.forEach(function (f) {
+        lines.push("Master Question · " + f.label + "  " + strip(f.text));
+        lines.push(responses[f.field].trim());
+        lines.push("");
+      });
+    }
+    return lines.join("\n");
+  }
+  function renderResponses() {
+    var done = totalAnswered();
+    var mqHTML = function (f) {
+      return '<div class="answer"><p class="q-num">' + (f.ch === "summary" ? "Summary" : "Master Question") + " · " + f.label + '</p><p class="q-text">' + f.text + '</p><p class="text">' + esc(responses[f.field].trim()) + '</p>' +
+        '<button type="button" class="link" data-ch="' + f.ch + '" data-target="' + f.domId + '">Edit in ' + (f.ch === "summary" ? "the Summary" : "Ephesians " + f.ch) + "</button></div>";
+    };
+    var groups = CH.map(function (c) {
+      var qs = c.questions.filter(function (q) { return answered(q.field); });
+      var ms = c.mq.filter(function (f) { return answered(f.field); });
+      if (!qs.length && !ms.length) return "";
+      return '<section class="group"><h2>Ephesians ' + c.num + ' <a href="#eph-' + c.num + '">Open chapter</a></h2>' +
+        qs.map(function (q) {
+          return '<div class="answer"><p class="q-num">Reflect ' + esc(q.id) + '</p><p class="q-text">' + q.text + '</p><p class="text">' + esc(responses[q.field].trim()) + '</p>' +
+            '<button type="button" class="link" data-ch="' + q.ch + '" data-target="' + q.domId + '">Edit in Ephesians ' + q.ch + "</button></div>";
+        }).join("") + ms.map(mqHTML).join("") + "</section>";
+    }).join("");
+    var ss = SUMQ.filter(function (f) { return answered(f.field); });
+    if (ss.length) groups += '<section class="group"><h2>Summary <a href="#summary">Open Summary</a></h2>' + ss.map(mqHTML).join("") + "</section>";
+    var mdone = mqAnswered();
+    main.innerHTML =
+      '<div class="page">' +
+      '<p class="eyebrow">Visual Ephesians</p><h1>My responses</h1>' +
+      '<p class="lede">' + (done ? "You have answered " + done + " of " + BOOK.stats.questions + " questions. " : "") + (mdone ? "You have written " + mdone + " Master Question response" + (mdone === 1 ? "" : "s") + ". " : "") + "Responses and highlights are kept on this device only. Copy or share your responses to keep a record or move them elsewhere.</p>" +
+      '<div class="toolbar"><button class="btn" type="button" id="copy-all"' + (done || mdone ? "" : " disabled") + '>Copy all responses</button>' +
+      (canShare() ? '<button class="btn ghost" type="button" id="share-all"' + (done || mdone ? "" : " disabled") + ">Share…</button>" : "") +
+      '<span class="note" id="copy-note" aria-live="polite"></span></div>' +
+      '<div class="copybox" id="copybox" hidden><label for="copytext" class="results-note">Select all of this text and copy it:</label><textarea id="copytext" readonly></textarea></div>' +
+      (groups || '<p class="empty">No responses yet. Open a chapter, read, and write under any question that speaks to you.</p>') +
+      hlReviewHTML() +
+      "</div>";
+    main.querySelectorAll("button[data-target]").forEach(function (b) {
+      b.addEventListener("click", function () { var ch = b.getAttribute("data-ch"); goTo(ch === "summary" ? ch : +ch, b.getAttribute("data-target")); });
+    });
+    var shareBtn = document.getElementById("share-all");
+    if (shareBtn) shareBtn.addEventListener("click", function () {
+      try {
+        navigator.share({ title: "Visual Ephesians · My responses", text: responsesText() }).catch(function () {});
+      } catch (e) {}
+    });
+    var copyBtn = document.getElementById("copy-all");
+    copyBtn.addEventListener("click", function () {
+      var text = responsesText();
+      var note = document.getElementById("copy-note");
+      function fallback() {
+        var box = document.getElementById("copybox"); box.hidden = false;
+        var ta = document.getElementById("copytext"); ta.value = text; ta.focus(); ta.select();
+        note.textContent = "Your browser blocked copying, so the text is shown below.";
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { note.textContent = "Copied " + (totalAnswered() + mqAnswered()) + " responses."; }, fallback);
+        } else fallback();
+      } catch (e) { fallback(); }
+    });
+  }
+
+  /* ---------- discussion ---------- */
+  function renderDiscussion() {
+    var d = BOOK.discussion;
+    main.innerHTML =
+      '<div class="page">' +
+      '<p class="eyebrow">Ideas for group discussions</p><h1>Asking image-based questions</h1>' +
+      '<p class="lede">' + esc(d.intro) + "</p>" +
+      '<ol class="types">' + d.types.map(function (t) {
+        return "<li><h2>" + esc(t[0]) + (t[1] ? " <span>(" + esc(t[1]) + ")</span>" : "") + "</h2><ol>" +
+          t[2].map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol></li>";
+      }).join("") + "</ol>" +
+      '<nav class="pager" aria-label="Continue"><a href="#eph-1"><small>Read</small><strong>Ephesians 1</strong></a><a class="next" href="#responses"><small>Review</small><strong>My responses</strong></a></nav>' +
+      "</div>";
+  }
+
+  function canShare() { return !IN_FRAME && !!navigator.share; }
+
+  /* ---------- summary ---------- */
+  function summaryCard() {
+    var sm = BOOK.summary, a = SUMQ.filter(function (f) { return answered(f.field); }).length;
+    return '<a class="card summary-card" href="#summary">' +
+      '<div class="card-img">' + (sm.img ? img(sm.img.src, sm.img.w, sm.img.h, "") : '<div class="card-art" aria-hidden="true"><span class="big">Head · Heart · Action</span><span>The whole book in review</span></div>') + '<div class="card-num">SUMMARY</div></div>' +
+      '<div class="card-body"><ul><li>The Master Questions for all of Ephesians</li><li>Head: the first readers</li><li>Heart: who God is</li><li>Action: what to carry forward</li></ul>' +
+      '<div class="card-meta"><span class="pill' + (a ? " on" : "") + '">' + (a ? a + " of 3 answered" : "After Ephesians 6") + "</span></div></div></a>";
+  }
+  function renderSummary() {
+    var sm = BOOK.summary;
+    var label = {}; MQ.forEach(function (m) { label[m[0]] = m; });
+    var name = { head: "Head", heart: "Heart", action: "Action" };
+    var toc = sm.parts.map(function (p) { return '<button type="button" data-target="sm-' + p[0] + '">' + name[p[0]] + "</button>"; }).join("") +
+      '<button type="button" data-target="sm-respond">Your responses</button>';
+    var parts = sm.parts.map(function (p) {
+      var m = label[p[0]];
+      return '<section class="sm-part" id="sm-' + p[0] + '"><h2>' + name[p[0]] + "</h2>" +
+        '<p class="sm-q"><b>' + m[1] + ":</b> " + m[2] + "</p>" +
+        "<p>" + p[1] + '</p><ul class="dg-list">' + p[2].map(function (it) { return "<li><strong>" + it[0] + "</strong>" + it[1] + "</li>"; }).join("") + "</ul>" +
+        (p[3] ? '<p class="sm-close">' + p[3] + "</p>" : "") + "</section>";
+    }).join("");
+    main.innerHTML =
+      '<div class="page summary">' +
+      (sm.img ? '<figure class="deeper-hero">' + img(sm.img.src, sm.img.w, sm.img.h, sm.img.alt, "", true) + "</figure>" : '<div class="text-hero" aria-hidden="true"><span>Head</span><span>Heart</span><span>Action</span></div>') +
+      '<p class="eyebrow">After Ephesians 6</p><h1>Summary</h1>' +
+      '<p class="lede">' + sm.intro + "</p>" +
+      '<nav class="deeper-toc" aria-label="Summary sections">' + toc + "</nav>" +
+      parts +
+      '<section class="sm-respond" id="sm-respond"><h2>Your responses</h2><p>' + sm.respond + "</p>" +
+        SUMQ.map(function (f) { return mqBlock(f, "Summary"); }).join("") + "</section>" +
+      '<nav class="pager" aria-label="Continue"><a href="#eph-6"><small>← Back to</small><strong>Ephesians 6</strong></a><a class="next" href="#deeper"><small>Next →</small><strong>Going Deeper</strong></a></nav>' +
+      "</div>";
+    main.querySelector(".deeper-toc").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-target]");
+      if (!b) return;
+      var el = document.getElementById(b.getAttribute("data-target"));
+      if (el) el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    });
+    bindSave(null);
+  }
+
+  /* ---------- going deeper ---------- */
+  var DG_COLORS = ["#0F6B6F", "#7A5C99", "#C8963E", "#5B8E7D", "#B5553C", "#3E7CB1", "#2F4858", "#8A9A5B", "#9C4F6E", "#6B6F2F"];
+  function deeperCard() {
+    var dp = BOOK.deeper;
+    return '<a class="card deeper-card" href="#deeper">' +
+      '<div class="card-img">' + (dp.img ? img(dp.img.src, dp.img.w, dp.img.h, "") : '<div class="card-art" aria-hidden="true"><span class="big">Study guide</span><span>Overview · History · Chart · Themes · Resources</span></div>') + '<div class="card-num">GOING DEEPER</div></div>' +
+      '<div class="card-body"><ul><li>A short study guide to Ephesians</li>' +
+      dp.sections.map(function (s) { return "<li>" + s[1] + "</li>"; }).join("") + "</ul>" +
+      '<div class="card-meta"><span class="pill">After Ephesians 6</span></div></div></a>';
+  }
+  function renderDeeper() {
+    var dp = BOOK.deeper;
+    var toc = dp.sections.map(function (s) { return '<button type="button" data-target="dg-' + s[0] + '">' + s[1] + "</button>"; }).join("");
+    var title = {}; dp.sections.forEach(function (s) { title[s[0]] = s[1]; });
+    var facts = dp.overview.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + f[1] + "</dd></div>"; }).join("");
+    var hist = dp.history.map(function (f) { return "<li><strong>" + f[0] + "</strong>" + f[1] + "</li>"; }).join("");
+    var bar = dp.chart.map(function (r, i) {
+      return '<a href="#eph-' + r[2] + '" style="flex:' + r[3] + ";background:" + DG_COLORS[i] + '" title="' + r[0] + ", " + r[1] + '" aria-label="' + r[0] + ", " + r[1] + '"></a>';
+    }).join("");
+    var rows = dp.chart.map(function (r, i) {
+      return '<tr><td class="sec"><span class="dg-sw" style="background:' + DG_COLORS[i] + '"></span>' + r[0] + "</td>" +
+        '<td class="chs" data-l="' + dp.refWord + '"><a href="#eph-' + r[2] + '">' + r[1] + "</a></td><td>" + r[4] + '<span class="kv">' + r[5] + " " + r[6] + "</span></td></tr>";
+    }).join("");
+    var rhead = "<tr>" + dp.roundsHead.map(function (h, i) { return "<th" + (dp.roundsEmph.indexOf(i) >= 0 ? ' class="job"' : "") + ">" + h + "</th>"; }).join("") + "</tr>";
+    var rrows = dp.rounds.map(function (r) {
+      return "<tr>" + r.map(function (c, i) {
+        if (i === 0) return "<td>" + c + "</td>";
+        var first = parseInt(c, 10);
+        return "<td" + (dp.roundsEmph.indexOf(i) >= 0 ? ' class="job"' : "") + ">" + (first ? '<a href="#eph-' + first + '">' + c + "</a>" : c) + "</td>";
+      }).join("") + "</tr>";
+    }).join("");
+    var themes = dp.themes.map(function (f) { return "<div><h4>" + f[0] + "</h4><p>" + f[1] + "</p></div>"; }).join("");
+    var journey = dp.emotions.map(function (e, i) {
+      return (i ? '<li class="arr" aria-hidden="true">→</li>' : "") + "<li>" + e[0] + "<span>" + e[1] + "</span></li>";
+    }).join("");
+    var res = dp.resources.map(function (r) {
+      var host = r[1].replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "");
+      return '<li><a href="' + r[1] + '" target="_blank" rel="noopener">' + r[0] + "</a><p>" + r[2] + "</p><small>" + host + "</small></li>";
+    }).join("");
+    main.innerHTML =
+      '<div class="page deeper">' +
+      (dp.img ? '<figure class="deeper-hero">' + img(dp.img.src, dp.img.w, dp.img.h, dp.img.alt, "", true) + "</figure>" : '<div class="text-hero" aria-hidden="true">' + dp.sections.map(function (s) { return "<span>" + s[1] + "</span>"; }).join("") + "</div>") +
+      '<p class="eyebrow">After Ephesians 6</p><h1>Going Deeper</h1>' +
+      '<p class="lede">' + dp.intro + "</p>" +
+      '<nav class="deeper-toc" aria-label="Going Deeper sections">' + toc + "</nav>" +
+      '<section class="dg" id="dg-overview"><h2>' + title.overview + "</h2><p>" + dp.overviewLead + '</p><dl class="dg-facts">' + facts + "</dl></section>" +
+      '<section class="dg" id="dg-history"><h2>' + title.history + '</h2><ul class="dg-list">' + hist + "</ul></section>" +
+      '<section class="dg" id="dg-chart"><h2>' + title.chart + "</h2>" +
+        "<p>" + dp.chartLead + "</p>" +
+        '<div class="dg-bar" role="group" aria-label="' + dp.chartLabel + '">' + bar + "</div>" +
+        '<div class="dg-scale" aria-hidden="true">' + dp.ticks.map(function (k, i) { return '<span style="left:' + k[1] + '%">' + k[0] + "</span>"; }).join("") + "</div>" +
+        '<table class="dg-table"><thead><tr><th>Section</th><th>' + dp.refHead + '</th><th>What happens · key verse</th></tr></thead><tbody>' + rows + "</tbody></table>" +
+        "<h3>" + dp.roundsTitle + "</h3>" +
+        '<table class="dg-rounds"><thead>' + rhead + "</thead><tbody>" + rrows + "</tbody></table>" +
+        '<p class="dg-note">' + dp.roundsNote + "</p></section>" +
+      '<section class="dg" id="dg-themes"><h2>' + title.themes + '</h2><h3>Themes</h3><div class="dg-themes">' + themes + "</div>" +
+        '<h3>' + dp.emotionsTitle + '</h3><p>' + dp.emotionsLead + '</p><ol class="dg-journey">' + journey + "</ol></section>" +
+      '<section class="dg" id="dg-resources"><h2>' + title.resources + "</h2><p>" + dp.resourcesLead + '</p><ul class="dg-res">' + res + "</ul></section>" +
+      '<nav class="pager" aria-label="Continue"><a href="#summary"><small>← Back to</small><strong>Summary</strong></a><a class="next" href="#responses"><small>Review</small><strong>My responses</strong></a></nav>' +
+      "</div>";
+    main.querySelector(".deeper-toc").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-target]");
+      if (!b) return;
+      var el = document.getElementById(b.getAttribute("data-target"));
+      if (el) el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    });
+  }
+
+  /* ---------- photo credits ---------- */
+  function renderCredits() {
+    var rows = BOOK.credits.map(function (c) {
+      return "<li><strong>" + esc(c.where) + "</strong>: " + esc(c.desc) + " · " +
+        '<a href="' + esc(c.page) + '">View on Pixabay</a></li>';
+    }).join("");
+    main.innerHTML =
+      '<div class="page">' +
+      '<p class="eyebrow">Visual Ephesians</p><h1>Photo credits</h1>' +
+      '<p class="lede">All photographs come from <a href="https://pixabay.com">Pixabay</a> and are used under the Pixabay Content License. Attribution is not required, but we gladly thank the photographers.</p>' +
+      '<ul class="notes credits">' + rows + "</ul>" +
+      '<nav class="pager" aria-label="Continue"><a href="#home"><small>Back to</small><strong>Home</strong></a><a class="next" href="#eph-1"><small>Start reading</small><strong>Ephesians 1</strong></a></nav>' +
+      "</div>";
+  }
+
+  /* ---------- install ---------- */
+  function renderInstall() {
+    main.innerHTML =
+      '<div class="page">' +
+      '<p class="eyebrow">Visual Ephesians app</p><h1>Install Visual Ephesians on your phone</h1>' +
+      '<p class="lede">' + (STANDALONE ? "You are using the installed app. Everything below is for setting it up on another device." : "Visual Ephesians installs from this web page. It gets its own icon, opens full screen, and works without an internet connection once installed.") + "</p>" +
+      '<h2 class="sub">iPhone or iPad</h2>' +
+      '<ol class="steps"><li>Open this page in <b>Safari</b>.</li><li>Tap the Share button ' + SHARE_ICON + " at the bottom of the screen (at the top on iPad).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. Visual Ephesians now sits on your Home Screen with its own icon.</li></ol>" +
+      '<h2 class="sub">Android phone</h2>' +
+      '<ol class="steps"><li>Open this page in <b>Chrome</b>.</li><li>Tap the menu (three dots) and choose <b>Install app</b> or <b>Add to Home screen</b>.</li></ol>' +
+      '<h2 class="sub">Good to know</h2>' +
+      '<ul class="notes"><li>Open the app once while connected so it can store all ' + CH.length + ' chapters and ' + BOOK.stats.photos + " photographs. After that it works offline.</li>" +
+      "<li>Your responses and highlights are saved on the device where you make them. The installed app keeps its own, separate from Safari.</li>" +
+      "<li>Removing the app from your Home Screen also deletes its saved responses and highlights. Copy or share your responses from <a href=\"#responses\">My responses</a> first.</li></ul>" +
+      '<nav class="pager" aria-label="Continue"><a href="#home"><small>Back to</small><strong>Home</strong></a><a class="next" href="#eph-1"><small>Start reading</small><strong>Ephesians 1</strong></a></nav>' +
+      "</div>";
+  }
+
+  /* ---------- highlights ---------- */
+  var HLKEY = "visual-ephesians.highlights.v1";
+  var HL = (function () { var d = readJSON(HLKEY); return Array.isArray(d.list) ? d.list : []; })();
+  var COLOR_NAME = { green: "light green", blue: "light blue" };
+  function saveHL() { return writeJSON(HLKEY, { list: HL }); }
+  function hlFor(n) { return HL.filter(function (h) { return h.ch === n; }); }
+  function findHL(id) { for (var i = 0; i < HL.length; i++) if (HL[i].id === id) return HL[i]; return null; }
+  function hlBlocks() { return Array.prototype.slice.call(main.querySelectorAll(".reader > p[id], .reader > .poem[id]")); }
+  function prefixLen(block, node, off) {
+    var r = document.createRange();
+    r.setStart(block, 0);
+    try { r.setEnd(node, off); } catch (e) { return 0; }
+    return r.toString().length;
+  }
+  // readable text of block[s, e) without verse numbers
+  function cleanText(block, s, e) {
+    var w = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, null), pos = 0, out = "", n, lastLine = null;
+    while ((n = w.nextNode())) {
+      var a = pos, b = pos + n.data.length; pos = b;
+      if (b <= s || a >= e) continue;
+      var line = n.parentNode.closest ? n.parentNode.closest(".l") : null;
+      if (line !== lastLine) { out += " "; lastLine = line; }
+      var piece = n.data.slice(Math.max(s, a) - a, Math.min(e, b) - a);
+      out += (n.parentNode.closest && n.parentNode.closest("sup.v")) ? " " : piece;
+    }
+    return out.replace(/\s+/g, " ").trim();
+  }
+  function part(block, s, e) { return { b: block.id, s: s, e: e, x: block.textContent.slice(s, e) }; }
+  // the current selection, cut into one piece per paragraph or poem
+  function selectionParts() {
+    if (!currentChapter) return null;
+    var sel = window.getSelection();
+    if (!sel || !sel.rangeCount || sel.isCollapsed) return null;
+    var r = sel.getRangeAt(0), parts = [];
+    hlBlocks().forEach(function (b) {
+      if (!r.intersectsNode(b)) return;
+      var t = b.textContent;
+      var s = b.contains(r.startContainer) ? prefixLen(b, r.startContainer, r.startOffset) : 0;
+      var e = b.contains(r.endContainer) ? prefixLen(b, r.endContainer, r.endOffset) : t.length;
+      while (s < e && /\s/.test(t.charAt(s))) s++;
+      while (e > s && /\s/.test(t.charAt(e - 1))) e--;
+      if (e > s) parts.push(part(b, s, e));
+    });
+    return parts.length ? parts : null;
+  }
+  function unwrapHL(root) {
+    root.querySelectorAll("mark.hl").forEach(function (m) {
+      var p = m.parentNode;
+      while (m.firstChild) p.insertBefore(m.firstChild, m);
+      p.removeChild(m);
+      p.normalize();
+    });
+  }
+  function wrapRange(block, s, e, h) {
+    var w = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, null), nodes = [], n, pos = 0;
+    while ((n = w.nextNode())) nodes.push(n);
+    nodes.forEach(function (node) {
+      var a = pos, b = pos + node.data.length; pos = b;
+      if (b <= s || a >= e) return;
+      var from = Math.max(s, a) - a, to = Math.min(e, b) - a, mid = node;
+      if (from > 0) mid = node.splitText(from);
+      if (to - from < mid.data.length) mid.splitText(to - from);
+      var m = document.createElement("mark");
+      m.className = "hl"; m.setAttribute("data-hl", h.id); m.setAttribute("data-c", h.color);
+      mid.parentNode.insertBefore(m, mid); m.appendChild(mid);
+    });
+  }
+  function applyHL() {
+    var reader = main.querySelector(".reader");
+    if (!reader || !currentChapter) return;
+    unwrapHL(reader);
+    hlFor(currentChapter).forEach(function (h) {
+      h.parts.forEach(function (p) {
+        var b = document.getElementById(p.b);
+        if (!b || !reader.contains(b)) return;
+        var t = b.textContent, s = p.s, e = p.e;
+        if (t.slice(s, e) !== p.x) { var i = t.indexOf(p.x); if (i < 0 || !p.x) return; s = i; e = i + p.x.length; }
+        wrapRange(b, s, e, h);
+      });
+    });
+    renderHlTools();
+  }
+  // take the given ranges out of any existing highlights in this chapter
+  function cutOut(parts) {
+    var changed = false;
+    HL.forEach(function (h) {
+      if (h.ch !== currentChapter) return;
+      var out = [], hit = false;
+      h.parts.forEach(function (p) {
+        var q = null;
+        parts.forEach(function (x) { if (x.b === p.b && x.s < p.e && x.e > p.s) q = x; });
+        if (!q) { out.push(p); return; }
+        changed = hit = true;
+        var b = document.getElementById(p.b);
+        if (!b) return;
+        if (p.s < q.s) out.push(part(b, p.s, q.s));
+        if (p.e > q.e) out.push(part(b, q.e, p.e));
+      });
+      h.parts = out.filter(function (p) { return p.x.trim(); });
+      if (hit) h.txt = h.parts.map(function (p) { var b = document.getElementById(p.b); return b ? cleanText(b, p.s, p.e) : ""; }).join(" ");
+    });
+    HL = HL.filter(function (h) { return h.parts.length; });
+    return changed;
+  }
+  function overlapsAny(parts) {
+    return hlFor(currentChapter).some(function (h) {
+      return h.parts.some(function (p) { return parts.some(function (x) { return x.b === p.b && x.s < p.e && x.e > p.s; }); });
+    });
+  }
+  function addHL(parts, color) {
+    cutOut(parts);
+    HL.push({
+      id: "h" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      ch: currentChapter, color: color, parts: parts, t: Date.now(),
+      txt: parts.map(function (p) { return cleanText(document.getElementById(p.b), p.s, p.e); }).join(" ")
+    });
+    saveHL(); applyHL();
+  }
+  function refreshView() {
+    if (currentChapter) applyHL();
+    else if (location.hash === "#responses") renderResponses();
+  }
+  function removeHL(list, message) {
+    if (!list.length) return;
+    var gone = list.slice();
+    HL = HL.filter(function (h) { return gone.indexOf(h) === -1; });
+    saveHL(); refreshView();
+    showToast(message, "Undo", function () { HL = HL.concat(gone); saveHL(); refreshView(); }, 7000);
+  }
+  function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+  function renderHlTools() {
+    var els = main.querySelectorAll(".hl-tools");
+    if (!els.length) return;
+    var here = hlFor(currentChapter).length, all = HL.length;
+    var html =
+      (all ? '<p class="hl-count">' + plural(here, "highlight") + " in Ephesians " + currentChapter + (all !== here ? " · " + all + " in all" : "") + "</p>" +
+        "<p>" + (here ? '<button type="button" class="linkbtn" data-hl-clear="chapter">Clear this chapter</button>' : "") +
+        '<button type="button" class="linkbtn" data-hl-clear="all">Clear all highlights</button></p>' : "") +
+      "<p>Select words in the text, then choose light green or light blue. Tap a highlight to change its color or remove it.</p>";
+    els.forEach(function (el) { el.innerHTML = (el.closest(".guide-mobile") ? "<h3>Highlights</h3>" : "") + html; });
+  }
+  function hlReviewHTML() {
+    var head = '<section class="hl-review" aria-labelledby="hl-h"><h2 class="sub" id="hl-h">My highlights</h2>';
+    if (!HL.length) return head + '<p class="empty">No highlights yet. In any chapter, select words in the Bible text and choose light green or light blue.</p></section>';
+    function key(h) { var p = h.parts[0]; return (+(/-b(\d+)$/.exec(p.b) || [0, 0])[1]) * 100000 + p.s; }
+    var body = CH.map(function (c) {
+      var hs = hlFor(c.num).sort(function (a, b) { return key(a) - key(b); });
+      if (!hs.length) return "";
+      return '<section class="group"><h2>Ephesians ' + c.num + ' <a href="#eph-' + c.num + '">Open chapter</a></h2><ul class="hl-list">' +
+        hs.map(function (h) {
+          var t = h.txt || ""; if (t.length > 260) t = t.slice(0, 250).replace(/\s+\S*$/, "") + " …";
+          return '<li><span class="sw ' + h.color + '" role="img" aria-label="' + COLOR_NAME[h.color] + '"></span><p class="hl-text">' + esc(t) + "</p>" +
+            '<p class="hl-acts"><button type="button" class="linkbtn" data-ch="' + c.num + '" data-target="' + h.parts[0].b + '">Show in Ephesians ' + c.num + "</button>" +
+            '<button type="button" class="linkbtn" data-hl-del="' + h.id + '">Remove</button></p></li>';
+        }).join("") + "</ul></section>";
+    }).join("");
+    return head + '<div class="toolbar"><span class="note">' + plural(HL.length, "highlight") + ", saved on this device.</span>" +
+      '<button class="btn ghost" type="button" data-hl-clear="all">Clear all highlights</button></div>' + body + "</section>";
+  }
+  function maybeHlTip() {
+    if (prefs.hlTip || HL.length) return;
+    setTimeout(function () {
+      if (!currentChapter || prefs.hlTip || HL.length) return;
+      prefs.hlTip = true; writeJSON(PREF, prefs);
+      showToast("Tip: select words in the text to highlight them.", "Got it", function () {}, 9000);
+    }, 1800);
+  }
+
+  // the floating highlight bar
+  var hlbar = document.createElement("div");
+  hlbar.className = "hlbar"; hlbar.setAttribute("role", "toolbar"); hlbar.setAttribute("aria-label", "Highlight"); hlbar.hidden = true;
+  document.body.appendChild(hlbar);
+  var hlMode = null, pressing = false, selTimer = null;
+  function hideBar() { hlMode = null; hlbar.hidden = true; }
+  function barRect() {
+    if (!hlMode) return null;
+    if (hlMode.kind === "new") {
+      var sel = window.getSelection();
+      if (!sel || !sel.rangeCount || sel.isCollapsed) return hlMode.rect || null;
+      return sel.getRangeAt(0).getBoundingClientRect();
+    }
+    return hlMode.el && hlMode.el.isConnected ? hlMode.el.getBoundingClientRect() : null;
+  }
+  function placeBar() {
+    var r = barRect();
+    if (!r || r.bottom < 56 || r.top > window.innerHeight) { hlbar.hidden = true; return; }
+    hlbar.hidden = false;
+    var bw = hlbar.offsetWidth, bh = hlbar.offsetHeight, vw = document.documentElement.clientWidth;
+    var left = Math.max(8, Math.min(r.left + r.width / 2 - bw / 2, vw - bw - 8));
+    var top = r.bottom + 12;
+    if (top + bh > window.innerHeight - 10) top = Math.max(62, r.top - bh - 12);
+    hlbar.style.left = Math.round(left) + "px"; hlbar.style.top = Math.round(top) + "px";
+  }
+  function showBar() {
+    var b = '<button type="button" data-hl-color="green"><span class="sw green"></span>Green</button>' +
+            '<button type="button" data-hl-color="blue"><span class="sw blue"></span>Blue</button>';
+    if (hlMode.kind === "edit") {
+      var h = findHL(hlMode.id); if (!h) { hideBar(); return; }
+      b = b.replace('data-hl-color="' + h.color + '"', 'data-hl-color="' + h.color + '" aria-pressed="true"') +
+        '<span class="sep"></span><button type="button" data-hl-remove>Remove highlight</button>';
+    } else if (overlapsAny(hlMode.parts)) {
+      b += '<span class="sep"></span><button type="button" data-hl-erase>Clear</button>';
+    }
+    b = b.replace('data-hl-color="green"', 'data-hl-color="green" aria-label="Highlight in light green"')
+         .replace('data-hl-color="blue"', 'data-hl-color="blue" aria-label="Highlight in light blue"');
+    hlbar.innerHTML = b;
+    placeBar();
+  }
+  function checkSelection() {
+    var parts = selectionParts();
+    if (!parts) { if (hlMode && hlMode.kind === "new") hideBar(); return; }
+    var sel = window.getSelection();
+    hlMode = { kind: "new", parts: parts, rect: sel.getRangeAt(0).getBoundingClientRect() };
+    showBar();
+  }
+  document.addEventListener("selectionchange", function () {
+    if (pressing) return;
+    clearTimeout(selTimer);
+    selTimer = setTimeout(checkSelection, 220);
+  });
+  hlbar.addEventListener("pointerdown", function (e) { pressing = true; if (e.pointerType === "mouse") e.preventDefault(); });
+  hlbar.addEventListener("mousedown", function (e) { e.preventDefault(); });
+  document.addEventListener("pointerup", function () { setTimeout(function () { pressing = false; }, 400); }, true);
+  document.addEventListener("pointercancel", function () { pressing = false; }, true);
+  hlbar.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    pressing = false;
+    if (!b || !hlMode) return;
+    var mode = hlMode, c = b.getAttribute("data-hl-color");
+    if (c) {
+      if (mode.kind === "new") { addHL(mode.parts, c); try { window.getSelection().removeAllRanges(); } catch (x) {} }
+      else { var h = findHL(mode.id); if (h) { h.color = c; saveHL(); applyHL(); } }
+      hideBar();
+    } else if (b.hasAttribute("data-hl-remove")) {
+      var g = findHL(mode.id); hideBar();
+      if (g) removeHL([g], "Highlight removed.");
+    } else if (b.hasAttribute("data-hl-erase")) {
+      var before = JSON.stringify(HL);
+      cutOut(mode.parts); saveHL(); applyHL();
+      try { window.getSelection().removeAllRanges(); } catch (x) {}
+      hideBar();
+      showToast("Highlight cleared from the selected words.", "Undo", function () { HL = JSON.parse(before); saveHL(); refreshView(); }, 7000);
+    }
+  });
+  // tap a highlight to change or remove it; clear buttons in the guide and on My responses
+  main.addEventListener("click", function (e) {
+    var m = e.target.closest && e.target.closest("mark.hl");
+    if (m) {
+      var sel = window.getSelection();
+      if (sel && !sel.isCollapsed) return;
+      hlMode = { kind: "edit", id: m.getAttribute("data-hl"), el: m };
+      showBar();
+      return;
+    }
+    var clr = e.target.closest && e.target.closest("[data-hl-clear]");
+    if (clr) {
+      var scope = clr.getAttribute("data-hl-clear");
+      var list = scope === "chapter" ? hlFor(currentChapter) : HL.slice();
+      removeHL(list, plural(list.length, "highlight") + " cleared" + (scope === "chapter" ? " from Ephesians " + currentChapter : "") + ".");
+      return;
+    }
+    var del = e.target.closest && e.target.closest("[data-hl-del]");
+    if (del) { var h = findHL(del.getAttribute("data-hl-del")); if (h) removeHL([h], "Highlight removed."); }
+  });
+  document.addEventListener("click", function (e) {
+    if (hlbar.hidden || !hlMode) return;
+    if (hlbar.contains(e.target) || (e.target.closest && e.target.closest("mark.hl"))) return;
+    var sel = window.getSelection();
+    if (hlMode.kind === "edit" || !sel || sel.isCollapsed) hideBar();
+  });
+  var barRAF = 0;
+  window.addEventListener("scroll", function () {
+    if (!hlMode) return;
+    if (barRAF) return;
+    barRAF = requestAnimationFrame(function () { barRAF = 0; if (hlMode) placeBar(); });
+  }, { passive: true });
+  window.addEventListener("resize", function () { if (hlMode) placeBar(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && hlMode) hideBar(); });
+
+  /* ---------- toast ---------- */
+  var toastTimer = null;
+  function showToast(text, label, onClick, ms) {
+    var t = document.getElementById("toast");
+    clearTimeout(toastTimer);
+    document.getElementById("toast-text").textContent = text;
+    var b = document.getElementById("toast-btn");
+    b.textContent = label; b.onclick = function () { clearTimeout(toastTimer); t.hidden = true; onClick(); };
+    t.hidden = false;
+    if (ms) toastTimer = setTimeout(function () { t.hidden = true; }, ms);
+  }
+
+  /* ---------- offline app (service worker) ---------- */
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !IN_FRAME) {
+    var hadController = !!navigator.serviceWorker.controller, updating = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (hadController && updating) location.reload();
+    });
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").then(function (reg) {
+        function offer(worker) {
+          showToast("A new version of Visual Ephesians is ready.", "Update", function () { updating = true; worker.postMessage("skipWaiting"); });
+        }
+        if (reg.waiting && hadController) offer(reg.waiting);
+        reg.addEventListener("updatefound", function () {
+          var nw = reg.installing; if (!nw) return;
+          nw.addEventListener("statechange", function () {
+            if (nw.state === "installed" && navigator.serviceWorker.controller) offer(nw);
+          });
+        });
+      }).catch(function () {});
+      if (navigator.storage && navigator.storage.persist) { navigator.storage.persist().catch(function () {}); }
+    });
+  }
+
+  // home-screen card, continue button (delegated, since views re-render)
+  main.addEventListener("click", function (e) {
+    if (e.target.closest("#install-dismiss")) {
+      prefs.hideInstall = true; writeJSON(PREF, prefs);
+      var c = document.getElementById("install-card"); if (c) c.remove();
+    }
+    if (e.target.closest("#continue-btn")) resume = true;
+  });
+
+  // keyboard: [ and ] for previous/next chapter when not typing
+  document.addEventListener("keydown", function (e) {
+    if (e.target.closest && e.target.closest("textarea, input")) return;
+    var m = /^#eph-(\d+)$/.exec(location.hash);
+    if (!m) return;
+    var n = +m[1];
+    if (e.key === "]" && n < CH.length) location.hash = "#eph-" + (n + 1);
+    if (e.key === "[" && n > 1) location.hash = "#eph-" + (n - 1);
+  });
+
+  route();
+})();
+</script>
+<script>/* brand-fit */(function () { var b = document.querySelector(".brand"); if (!b) return;
+  function fit() { b.classList.remove("fit1", "fit2", "fit3"); b.parentNode.classList.remove("tight"); if (b.scrollWidth > b.clientWidth + 1) { b.classList.add("fit1"); if (b.scrollWidth > b.clientWidth + 1) { b.classList.add("fit2"); if (b.scrollWidth > b.clientWidth + 1) { b.parentNode.classList.add("tight"); if (b.scrollWidth > b.clientWidth + 1) b.classList.add("fit3"); } } } }
+  fit(); addEventListener("resize", fit); addEventListener("hashchange", function () { setTimeout(fit, 0); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  var bb = document.getElementById("back-btn"); if (bb && window.MutationObserver) new MutationObserver(fit).observe(bb, { attributes: true, attributeFilter: ["hidden"] });
+})();</script>
+</body>
+</html>
